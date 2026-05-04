@@ -101,8 +101,9 @@ Es un MVP: el contenido (textos e imágenes) debe poder editarse fácilmente a f
 - **Copy source:** cliente (pendiente de entrevista). El developer puede pulir/redactar a partir de inputs del cliente.
 - **Status of copy:** **TBD** — no hay textos definitivos. Se construirá con placeholders y se reemplazará cuando el cliente provea.
 - **Imagery source:**
-  - ⚠️ Las imágenes provistas hasta ahora **son generadas por IA** (incluyendo retratos de "Tomás y Rosalba" y mockups con la familia). **NO se publicarán en producción** — ver Open Questions.
-  - Imagery para producción: **fotografía real** de Tomás y Rosalba, la finca, el proceso y el producto.
+  - ⚠️ Las imágenes provistas hasta ahora **son generadas por IA** (retratos AI de "Tomás y Rosalba", escena AI de la finca con cartel) más un mockup limpio del empaque que puede o no ser AI.
+  - **Decisión MVP (2026-05-04):** durante la demo al cliente, se usan estas imágenes AI como *imágenes referenciales* (`public/images/{tomas-rosalba,finca-paisaje,product-bag}.png`) con leyenda visible *"Imagen referencial · MVP — será reemplazada con fotografía profesional"* para que el demo se sienta vivo.
+  - **Imagery para producción:** **fotografía real** de Tomás y Rosalba, la finca, el proceso y el producto. **No se lanza con AI** — ver bloqueadores en Open Questions.
 - **Translation:** manual (ES → EN), por el cliente o un traductor profesional.
 
 ## 8. Integrations

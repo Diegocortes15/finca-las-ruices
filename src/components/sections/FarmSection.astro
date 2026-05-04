@@ -32,6 +32,8 @@ const labels = {
     mapExternal: 'Ver en Google Maps',
     mapCaption: `${location.town}, ${location.department}, ${location.country}`,
     mapPrivacy: 'Cargar el mapa habilita cookies de Google Maps.',
+    landscapeAlt: 'Paisaje de la Finca Las Ruices en Gama, Cundinamarca',
+    referential: 'Imagen referencial · MVP — será reemplazada con fotografía profesional',
   },
   en: {
     eyebrow: 'II · The Farm',
@@ -44,6 +46,8 @@ const labels = {
     mapExternal: 'View on Google Maps',
     mapCaption: `${location.town}, ${location.department}, ${location.country}`,
     mapPrivacy: 'Loading the map enables Google Maps cookies.',
+    landscapeAlt: 'Landscape of Finca Las Ruices in Gama, Cundinamarca',
+    referential: 'Reference image · MVP — will be replaced with professional photography',
   },
 } as const;
 
@@ -76,6 +80,21 @@ const externalMapHref = `https://www.google.com/maps/search/?api=1&query=${locat
         class="mx-auto mt-8 h-6 w-48 text-gold-600/80"
       />
     </div>
+
+    <figure class="relative mt-14 overflow-hidden rounded-sm border border-gold-500/35 shadow-warm">
+      <span class="pointer-events-none absolute left-3 top-3 z-10 h-5 w-5 border-l border-t border-gold-600/80" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-gold-600/80" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-l border-b border-gold-600/80" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-r border-b border-gold-600/80" aria-hidden="true"></span>
+      <img
+        src="/images/finca-paisaje.png"
+        alt={L.landscapeAlt}
+        loading="lazy"
+        decoding="async"
+        class="aspect-[16/7] w-full object-cover"
+      />
+    </figure>
+    <p class="mt-2 text-center text-[0.65rem] italic text-coffee-500">{L.referential}</p>
 
     <dl
       class="mt-14 grid gap-px overflow-hidden rounded-sm border border-gold-500/35 bg-gold-500/30 sm:grid-cols-3"

@@ -20,7 +20,7 @@ const { locale, title, description, ogImage, jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = ogImage
   ? new URL(ogImage, Astro.site).toString()
-  : new URL('/og-image.jpg', Astro.site).toString();
+  : new URL('/images/product-bag.png', Astro.site).toString();
 
 const alternates = LOCALES.map((target) => ({
   locale: target,

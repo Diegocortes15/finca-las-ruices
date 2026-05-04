@@ -2,7 +2,6 @@
 import { render, type CollectionEntry } from 'astro:content';
 import type { Locale } from '@lib/i18n';
 import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
-import PhotoPlaceholder from '@components/ui/PhotoPlaceholder.astro';
 
 interface Props {
   locale: Locale;
@@ -13,8 +12,16 @@ const { locale, entry } = Astro.props;
 const { Content } = await render(entry);
 
 const labels = {
-  es: { eyebrow: 'I · Historia', placeholder: 'Retrato pendiente', placeholderNote: 'Sesión fotográfica en la finca · pendiente del cliente' },
-  en: { eyebrow: 'I · Story', placeholder: 'Portrait pending', placeholderNote: 'Photo session at the farm · pending from the client' },
+  es: {
+    eyebrow: 'I · Historia',
+    portraitAlt: 'Retrato de Tomás y Rosalba en la Finca Las Ruices',
+    referential: 'Imagen referencial · MVP — será reemplazada con fotografía profesional en el lanzamiento',
+  },
+  en: {
+    eyebrow: 'I · Story',
+    portraitAlt: 'Portrait of Tomás and Rosalba at Finca Las Ruices',
+    referential: 'Reference image · MVP — will be replaced with professional photography at launch',
+  },
 } as const;
 
 const L = labels[locale];
@@ -27,13 +34,24 @@ const L = labels[locale];
 >
   <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-16">
     <div class="relative lg:sticky lg:top-32">
-      <PhotoPlaceholder
-        variant="portrait"
-        caption={L.placeholder}
-        pendingNote={L.placeholderNote}
-      />
+      <figure class="relative w-full overflow-hidden rounded-sm border border-gold-500/35 shadow-warm">
+        <span class="pointer-events-none absolute left-3 top-3 z-10 h-5 w-5 border-l border-t border-gold-600/80" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-gold-600/80" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-l border-b border-gold-600/80" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-r border-b border-gold-600/80" aria-hidden="true"></span>
+        <img
+          src="/images/tomas-rosalba.png"
+          alt={L.portraitAlt}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[3/4] w-full object-cover"
+        />
+      </figure>
       <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-700">
         Finca Las Ruices · Gama
+      </p>
+      <p class="mt-2 text-center text-[0.65rem] italic text-coffee-500">
+        {L.referential}
       </p>
     </div>
 

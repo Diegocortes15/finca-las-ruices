@@ -2,7 +2,6 @@
 import { render, type CollectionEntry } from 'astro:content';
 import type { Locale } from '@lib/i18n';
 import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
-import PhotoPlaceholder from '@components/ui/PhotoPlaceholder.astro';
 import WhatsAppButton from '@components/ui/WhatsAppButton.astro';
 
 interface Props {
@@ -25,8 +24,8 @@ const labels = {
     origin: 'Origen',
     profile: 'Perfil de taza',
     cta: 'Pedir esta bolsa',
-    photoCaption: 'Empaque pendiente',
-    photoNote: 'Fotografía de producto en alta resolución por entregar',
+    productAlt: 'Bolsa de Café Tomás y Rosalba — 340 g, grano entero, tostado medio',
+    referential: 'Mockup de empaque · pendiente fotografía profesional del producto',
   },
   en: {
     eyebrow: 'IV · The Coffee',
@@ -37,8 +36,8 @@ const labels = {
     origin: 'Origin',
     profile: 'Tasting notes',
     cta: 'Order this bag',
-    photoCaption: 'Packaging pending',
-    photoNote: 'High-resolution product photography to be delivered',
+    productAlt: 'Café Tomás y Rosalba bag — 340 g, whole bean, medium roast',
+    referential: 'Packaging mockup · professional product photography pending',
   },
 } as const;
 
@@ -67,13 +66,20 @@ const L = labels[locale];
 
     <div class="mt-16 grid gap-12 lg:grid-cols-[3fr_4fr] lg:items-center lg:gap-20">
       <div class="mx-auto w-full max-w-sm lg:max-w-none">
-        <PhotoPlaceholder
-          variant="portrait"
-          caption={L.photoCaption}
-          pendingNote={L.photoNote}
-        />
+        <figure class="relative w-full">
+          <img
+            src="/images/product-bag.png"
+            alt={L.productAlt}
+            loading="lazy"
+            decoding="async"
+            class="mx-auto h-auto w-full max-w-md object-contain drop-shadow-xl"
+          />
+        </figure>
         <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-700">
           {entry.data.name}
+        </p>
+        <p class="mt-2 text-center text-[0.65rem] italic text-coffee-500">
+          {L.referential}
         </p>
       </div>
 
