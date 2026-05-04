@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { buildOrganizationSchema, buildProductSchema } from '@lib/seo';
-import { t } from '@lib/i18n';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
 
 const locale = 'es' as const;
 
@@ -35,6 +35,14 @@ const productSchema = buildProductSchema({
   brandName: 'Café Tomás y Rosalba',
   countryOfOrigin: site.data.location.country,
 });
+
+const sections = [
+  { roman: 'I', title: biography.data.heading, subtitle: biography.data.subheading, anchor: 'historia' },
+  { roman: 'II', title: farm.data.heading, subtitle: farm.data.subheading, anchor: 'finca' },
+  { roman: 'III', title: 'El Proceso', subtitle: processSteps.map((s) => s.data.title).join(' · '), anchor: 'proceso' },
+  { roman: 'IV', title: 'El Café', subtitle: product.data.profileNotes.join(' · '), anchor: 'cafe' },
+  { roman: 'V', title: 'Pedir directamente', subtitle: 'Conversación sin intermediarios por WhatsApp', anchor: 'pedir' },
+];
 ---
 
 <BaseLayout
@@ -43,29 +51,70 @@ const productSchema = buildProductSchema({
   description={site.data.description}
   jsonLd={[orgSchema, productSchema]}
 >
-  <main class="mx-auto max-w-3xl px-6 py-24">
-    <p class="font-display text-gold-600 uppercase tracking-[0.3em] text-sm">
-      M1 · Scaffold smoke test
-    </p>
-    <h1 class="font-display text-5xl mt-4 text-forest-700">
-      {site.data.tagline}
-    </h1>
-    <p class="mt-6 text-lg text-coffee-700">{site.data.description}</p>
-
-    <section class="mt-12 grid gap-4 text-sm text-coffee-900">
-      <p><strong>Biografía:</strong> {biography.data.heading}</p>
-      <p><strong>Finca:</strong> {farm.data.heading}</p>
-      <p><strong>Producto:</strong> {product.data.name}</p>
-      <p>
-        <strong>Pasos del proceso:</strong>
-        {processSteps.map((step) => step.data.title).join(' · ')}
+  <section class="relative px-6 pt-20 pb-32 sm:pt-28 sm:pb-40">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow drift-in" style="animation-delay: 80ms">
+        Desde MMXXI · Café de Finca · Gama, Cundinamarca
       </p>
-      <p><strong>WhatsApp:</strong> {site.data.whatsapp.number}</p>
-      <p><strong>Idioma actual:</strong> {locale} · <a href="/en" class="text-gold-600 underline">{t(locale, 'lang.switch')}</a></p>
-    </section>
 
-    <p class="mt-16 text-xs text-coffee-500 italic">
-      Esta página es solo una validación del scaffold (M1). Las secciones reales (Hero, Bio, Finca, Proceso, Producto, Contacto) llegan en M2–M4.
+      <h1 class="script-italic mt-8 text-5xl leading-[0.95] text-forest-700 sm:text-7xl drift-in" style="animation-delay: 200ms">
+        Tomás <span class="text-gold-600">&amp;</span> Rosalba
+      </h1>
+
+      <p class="mt-6 font-display text-xl text-coffee-700 sm:text-2xl drift-in" style="animation-delay: 380ms">
+        {site.data.tagline}
+      </p>
+
+      <BotanicalDivider
+        variant="branch"
+        class="mx-auto mt-10 h-8 w-64 text-gold-600 drift-in"
+      />
+
+      <p class="caps-rule mt-6 text-[0.68rem] text-coffee-700 drift-in" style="animation-delay: 560ms">
+        Grano entero · Tostado medio · Origen único
+      </p>
+    </div>
+  </section>
+
+  <hr class="hairline-rule mx-auto w-full max-w-md" />
+
+  <section class="mx-auto max-w-3xl px-6 py-20 text-center">
+    <p class="script-italic text-2xl text-coffee-700 sm:text-3xl">
+      “{biography.data.pullQuote}”
     </p>
-  </main>
+  </section>
+
+  <div class="space-y-32 px-6 pb-32 sm:space-y-40 sm:pb-40">
+    {sections.map((section) => (
+      <section
+        id={section.anchor}
+        class="mx-auto max-w-3xl scroll-mt-32 text-center"
+        aria-labelledby={`heading-${section.anchor}`}
+      >
+        <p class="caps-rule text-gold-600 text-[0.68rem]">
+          {section.roman} · {section.title}
+        </p>
+        <h2
+          id={`heading-${section.anchor}`}
+          class="font-display mt-4 text-4xl text-forest-700 sm:text-5xl"
+        >
+          {section.title}
+        </h2>
+        {section.subtitle && (
+          <p class="script-italic mt-3 text-lg text-coffee-700 sm:text-xl">
+            {section.subtitle}
+          </p>
+        )}
+
+        <BotanicalDivider
+          variant="flourish"
+          class="mx-auto mt-8 h-4 w-48 text-gold-600/70"
+        />
+
+        <p class="mt-6 text-sm italic text-coffee-500">
+          Sección en construcción — narrativa completa, fotografía y media en próximas etapas.
+        </p>
+      </section>
+    ))}
+  </div>
 </BaseLayout>

@@ -12,7 +12,8 @@
 | Framework | **Astro 5** | Static-first, casi 0 JS por defecto, "islands" para animaciones puntuales. Perfecto Lighthouse para landing premium. Astro Content Collections cubre el requisito de "contenido editable a futuro". |
 | Lenguaje | **TypeScript estricto** | Costo cero, ataja errores en tiempo de compilación. |
 | Estilos | **Tailwind CSS v4** | Tokens de diseño en `tailwind.config.ts`, sin fugas de CSS, fácil mantenimiento. **Sin shadcn/ui** — es un sitio de marketing, no app, los componentes son únicos y custom. |
-| Tipografía | **Cormorant Garamond** (display) + **Inter** (UI) — *self-hosted* | Equivalente web del serif clásico romano del packaging + sans neutral para cuerpo y micro-copy. Self-hosted = sin Google Fonts CDN = sin GDPR sobre fonts. |
+| Tipografía | **Cormorant Garamond** (display) + **Lora** (body) — *self-hosted* | Pareja serif editorial: Cormorant para títulos italianizantes (estilo Trajan del packaging) + Lora humanista cálida para cuerpo. Inter se descartó por ser tipografía genérica de UI; Lora encaja con el tono "libro de origen, herbario decimonónico". |
+| Dirección estética | **"Broadside botánica colombiana"** | Herbario del siglo XIX × etiqueta de café boutique. Editorial, sin prisa. Oro oxidado y musgo de bosque sobre papel envejecido. Ilustraciones botánicas SVG como elementos estructurales (no decorativos). Asimetría comedida. Composición tipográfica de imprenta antigua. **No** "modern minimal SaaS landing" — esa estética traicionaría la marca. |
 | i18n | **Astro i18n nativo** (`astro:i18n`) | ES default + EN bajo `/en/`. Sin librería externa. |
 | Animaciones | **GSAP + ScrollTrigger** + **Lenis** (smooth scroll), aisladas en islands React | Calidad "pulida premium" como pediste. Cargado solo cuando entra en viewport. |
 | Iconos | **lucide-astro** | Confirmado por el cliente. |

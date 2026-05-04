@@ -1,0 +1,174 @@
+---
+import type { Locale } from '@lib/i18n';
+import { t } from '@lib/i18n';
+import { getEntry } from 'astro:content';
+import { buildWhatsAppUrl } from '@adapters/whatsapp';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+import LangSwitcher from './LangSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const site = await getEntry('site', locale);
+if (!site) throw new Error(`Site config missing for ${locale}`);
+
+const whatsappUrl = buildWhatsAppUrl({
+  number: site.data.whatsapp.number,
+  message: site.data.whatsapp.defaultMessage,
+});
+
+const year = new Date().getFullYear();
+
+const labels = {
+  es: {
+    order: 'Pedir',
+    findUs: 'Encuéntranos',
+    place: 'Lugar',
+    whatsapp: 'WhatsApp',
+    email: 'Correo',
+    privacy: 'Política de privacidad',
+    soon: 'próximamente',
+  },
+  en: {
+    order: 'Order',
+    findUs: 'Find us',
+    place: 'Place',
+    whatsapp: 'WhatsApp',
+    email: 'Email',
+    privacy: 'Privacy policy',
+    soon: 'coming soon',
+  },
+} as const;
+
+const L = labels[locale];
+
+const hasInstagram = Boolean(site.data.socials.instagram);
+const hasFacebook = Boolean(site.data.socials.facebook);
+const hasTiktok = Boolean(site.data.socials.tiktok);
+---
+
+<footer class="relative mt-32 border-t border-gold-500/30 bg-cream-50/40 py-16 sm:py-20">
+  <div class="mx-auto max-w-5xl px-6 sm:px-10">
+    <div class="flex flex-col items-center text-center">
+      <BotanicalDivider
+        variant="laurel"
+        class="h-16 w-40 text-gold-600"
+        ariaLabel="Laurel decorativo"
+      />
+      <p class="script-italic mt-4 text-3xl text-forest-700 sm:text-4xl">
+        Tomás <span class="text-gold-600">&amp;</span> Rosalba
+      </p>
+      <p class="eyebrow mt-3">
+        Finca Las Ruices · Gama · Cundinamarca
+      </p>
+
+      <hr class="hairline-rule mt-10 w-full max-w-md" />
+    </div>
+
+    <div class="mt-12 grid gap-10 text-sm text-coffee-900 sm:grid-cols-3">
+      <section aria-labelledby="footer-order" class="text-center sm:text-left">
+        <h3 id="footer-order" class="eyebrow text-gold-700">{L.order}</h3>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            <a
+              href={whatsappUrl}
+              class="editorial-link editorial-link-underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {L.whatsapp}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${site.data.email}`}
+              class="editorial-link editorial-link-underline break-all"
+            >
+              {site.data.email}
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-find" class="text-center">
+        <h3 id="footer-find" class="eyebrow text-gold-700">{L.findUs}</h3>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            {hasInstagram ? (
+              <a
+                href={site.data.socials.instagram}
+                class="editorial-link editorial-link-underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+            ) : (
+              <span class="text-coffee-500/70">Instagram <em class="script-italic text-xs">({L.soon})</em></span>
+            )}
+          </li>
+          <li>
+            {hasFacebook ? (
+              <a
+                href={site.data.socials.facebook}
+                class="editorial-link editorial-link-underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Facebook
+              </a>
+            ) : (
+              <span class="text-coffee-500/70">Facebook <em class="script-italic text-xs">({L.soon})</em></span>
+            )}
+          </li>
+          <li>
+            {hasTiktok ? (
+              <a
+                href={site.data.socials.tiktok}
+                class="editorial-link editorial-link-underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                TikTok
+              </a>
+            ) : (
+              <span class="text-coffee-500/70">TikTok <em class="script-italic text-xs">({L.soon})</em></span>
+            )}
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-place" class="text-center sm:text-right">
+        <h3 id="footer-place" class="eyebrow text-gold-700">{L.place}</h3>
+        <address class="not-italic mt-4 space-y-1 leading-relaxed">
+          <p>{site.data.location.town}</p>
+          <p>{site.data.location.department}</p>
+          <p>{site.data.location.country}</p>
+        </address>
+      </section>
+    </div>
+
+    <hr class="hairline-rule mt-12 w-full max-w-md mx-auto" />
+
+    <div class="mt-8 flex flex-col items-center gap-4 text-center text-xs text-coffee-700 sm:flex-row sm:justify-between sm:gap-6 sm:text-left">
+      <p class="caps-rule text-[0.62rem] tracking-[0.32em]">
+        © {year} Tomás &amp; Rosalba
+      </p>
+      <p class="script-italic text-sm text-coffee-700">
+        {t(locale, 'footer.madeWith')}
+      </p>
+      <div class="flex items-center gap-4">
+        <a
+          href={locale === 'es' ? '/privacidad' : '/en/privacy'}
+          class="editorial-link editorial-link-underline caps-rule text-[0.62rem]"
+        >
+          {L.privacy}
+        </a>
+        <LangSwitcher current={locale} />
+      </div>
+    </div>
+  </div>
+</footer>

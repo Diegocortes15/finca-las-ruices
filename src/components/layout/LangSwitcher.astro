@@ -1,0 +1,50 @@
+---
+import type { Locale } from '@lib/i18n';
+import { LOCALES, getAlternateUrl } from '@lib/i18n';
+
+interface Props {
+  current: Locale;
+  variant?: 'minimal' | 'inline';
+  class?: string;
+}
+
+const { current, variant = 'minimal', class: className = '' } = Astro.props;
+
+const labels: Record<Locale, string> = {
+  es: 'ES',
+  en: 'EN',
+};
+---
+
+<nav
+  aria-label="Language switcher"
+  class:list={[
+    'inline-flex items-center gap-2 caps-rule text-[0.68rem]',
+    variant === 'minimal' ? 'text-coffee-700' : 'text-forest-700',
+    className,
+  ]}
+>
+  {LOCALES.map((locale, index) => (
+    <>
+      {index > 0 && (
+        <span class="text-gold-500 select-none" aria-hidden="true">·</span>
+      )}
+      {locale === current ? (
+        <span
+          class="text-forest-700 underline underline-offset-4 decoration-gold-500 decoration-1"
+          aria-current="true"
+        >
+          {labels[locale]}
+        </span>
+      ) : (
+        <a
+          href={getAlternateUrl(Astro.url, locale)}
+          class="editorial-link editorial-link-underline"
+          hreflang={locale}
+        >
+          {labels[locale]}
+        </a>
+      )}
+    </>
+  ))}
+</nav>
