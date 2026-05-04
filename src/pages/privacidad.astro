@@ -1,0 +1,70 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+
+const locale = 'es' as const;
+const site = await getEntry('site', locale);
+if (!site) throw new Error('Site config missing');
+
+const lastUpdated = '2026-05-04';
+---
+
+<BaseLayout
+  locale={locale}
+  title="Política de privacidad — Café Tomás y Rosalba"
+  description="Política de privacidad y uso de cookies del sitio Café Tomás y Rosalba."
+>
+  <article class="mx-auto max-w-2xl px-6 py-24 sm:py-32">
+    <p class="eyebrow text-center">Documento legal</p>
+    <h1 class="font-display mt-4 text-center text-4xl text-forest-700 sm:text-5xl">
+      Política de privacidad
+    </h1>
+    <BotanicalDivider variant="branch" class="mx-auto mt-6 h-6 w-48 text-gold-600/80" />
+    <p class="caps-rule mt-6 text-center text-[0.6rem] text-coffee-700">
+      Última actualización: {lastUpdated}
+    </p>
+
+    <div class="prose-policy mt-12 space-y-6 font-body text-base leading-[1.8] text-coffee-900 sm:text-lg">
+      <p>
+        Esta es una política de privacidad provisional para el sitio
+        <strong>Café Tomás y Rosalba</strong>. El texto definitivo será revisado
+        por el cliente antes del lanzamiento.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">1. Datos que recopilamos</h2>
+      <p>
+        El sitio es estático y <strong>no recopila datos personales</strong>{' '}
+        directamente. No hay formulario de pedido ni cuentas de usuario; los
+        pedidos se gestionan por WhatsApp, donde aplican los términos y la
+        privacidad de WhatsApp.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">2. Cookies</h2>
+      <p>
+        Solo cargamos cookies de terceros si tú interactúas con el mapa de
+        Google Maps o aceptas explícitamente el banner de cookies. Si rechazas,
+        el mapa no se carga y no se envían cookies a Google.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">3. Analítica</h2>
+      <p>
+        Si activamos analítica web (Plausible o Umami), será sin cookies y sin
+        seguimiento entre sitios. Esto se documentará aquí cuando se habilite.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">4. Contacto</h2>
+      <p>
+        Para preguntas sobre privacidad, escríbenos a{' '}
+        <a href={`mailto:${site.data.email}`} class="editorial-link editorial-link-underline">
+          {site.data.email}
+        </a>.
+      </p>
+
+      <p class="italic text-coffee-500">
+        Este documento es un borrador. La versión legal final debe ser validada
+        por el cliente antes del lanzamiento público.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

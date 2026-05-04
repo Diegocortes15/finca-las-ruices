@@ -68,27 +68,48 @@ const {
 </figure>
 
 <script>
+  const STORAGE_KEY = 'tyr-cookies-consent';
   const roots = document.querySelectorAll<HTMLElement>('[data-map-root]');
 
-  roots.forEach((root) => {
-    const trigger = root.querySelector<HTMLButtonElement>('[data-map-trigger]');
+  const loadIframe = (root: HTMLElement) => {
     const slot = root.querySelector<HTMLDivElement>('[data-map-slot]');
     const embedSrc = root.dataset.embedSrc;
     const title = root.dataset.title ?? '';
+    if (!slot || !embedSrc) return;
+    if (slot.querySelector('iframe')) return;
 
-    if (!trigger || !slot || !embedSrc) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = embedSrc;
+    iframe.title = title;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.allow = 'fullscreen';
+    iframe.className = 'h-full w-full border-0';
+    slot.replaceChildren(iframe);
+  };
+
+  roots.forEach((root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('[data-map-trigger]');
+    if (!trigger) return;
 
     trigger.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = embedSrc;
-      iframe.title = title;
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.allow = 'fullscreen';
-      iframe.className = 'h-full w-full border-0';
+      const consent = localStorage.getItem(STORAGE_KEY);
+      if (consent === 'declined') {
+        trigger.setAttribute('aria-disabled', 'true');
+        return;
+      }
+      if (consent !== 'accepted') {
+        localStorage.setItem(STORAGE_KEY, 'accepted');
+        document.querySelector<HTMLElement>('[data-cookie-banner]')?.classList.add('hidden');
+      }
+      loadIframe(root);
+    });
+  });
 
-      slot.replaceChildren(iframe);
-      window.dispatchEvent(new CustomEvent('map:loaded'));
+  window.addEventListener('cookies:declined', () => {
+    roots.forEach((root) => {
+      const trigger = root.querySelector<HTMLButtonElement>('[data-map-trigger]');
+      if (trigger) trigger.setAttribute('aria-disabled', 'true');
     });
   });
 </script>

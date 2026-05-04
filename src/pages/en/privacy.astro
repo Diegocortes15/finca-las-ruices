@@ -1,0 +1,70 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+
+const locale = 'en' as const;
+const site = await getEntry('site', locale);
+if (!site) throw new Error('Site config missing');
+
+const lastUpdated = '2026-05-04';
+---
+
+<BaseLayout
+  locale={locale}
+  title="Privacy policy — Café Tomás y Rosalba"
+  description="Privacy policy and cookie usage for the Café Tomás y Rosalba website."
+>
+  <article class="mx-auto max-w-2xl px-6 py-24 sm:py-32">
+    <p class="eyebrow text-center">Legal document</p>
+    <h1 class="font-display mt-4 text-center text-4xl text-forest-700 sm:text-5xl">
+      Privacy policy
+    </h1>
+    <BotanicalDivider variant="branch" class="mx-auto mt-6 h-6 w-48 text-gold-600/80" />
+    <p class="caps-rule mt-6 text-center text-[0.6rem] text-coffee-700">
+      Last updated: {lastUpdated}
+    </p>
+
+    <div class="prose-policy mt-12 space-y-6 font-body text-base leading-[1.8] text-coffee-900 sm:text-lg">
+      <p>
+        This is a provisional privacy policy for the
+        <strong>Café Tomás y Rosalba</strong> website. The final text will be
+        reviewed by the client before launch.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">1. Data we collect</h2>
+      <p>
+        The site is static and does <strong>not collect personal data</strong>{' '}
+        directly. There is no order form or user accounts; orders are handled
+        on WhatsApp, where WhatsApp's terms and privacy apply.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">2. Cookies</h2>
+      <p>
+        We only load third-party cookies if you interact with the Google Maps
+        embed or explicitly accept the cookie banner. If you decline, the map
+        does not load and no cookies are sent to Google.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">3. Analytics</h2>
+      <p>
+        If we enable web analytics (Plausible or Umami), it will be cookieless
+        and free of cross-site tracking. This will be documented here once
+        enabled.
+      </p>
+
+      <h2 class="font-display text-2xl text-forest-700">4. Contact</h2>
+      <p>
+        For privacy questions, write to{' '}
+        <a href={`mailto:${site.data.email}`} class="editorial-link editorial-link-underline">
+          {site.data.email}
+        </a>.
+      </p>
+
+      <p class="italic text-coffee-500">
+        This is a draft document. The final legal version must be validated by
+        the client before public launch.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

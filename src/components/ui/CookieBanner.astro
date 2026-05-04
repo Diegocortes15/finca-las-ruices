@@ -1,0 +1,61 @@
+---
+import type { Locale } from '@lib/i18n';
+import { t } from '@lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<aside
+  data-cookie-banner
+  class="fixed inset-x-3 bottom-3 z-50 hidden max-w-md rounded-sm border border-gold-500/50 bg-paper/95 p-5 shadow-warm backdrop-blur-md sm:left-auto sm:right-6 sm:bottom-6 sm:p-6"
+  aria-live="polite"
+  aria-label="Cookies"
+  role="region"
+>
+  <p class="caps-rule text-[0.6rem] text-gold-700">Cookies</p>
+  <p class="mt-2 font-display text-base text-coffee-900 sm:text-lg">
+    {t(locale, 'cookies.message')}
+  </p>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button
+      type="button"
+      data-cookie-accept
+      class="caps-rule rounded-sm border border-forest-700 bg-forest-700 px-4 py-2 text-[0.62rem] tracking-[0.24em] text-cream-50 transition-colors hover:bg-forest-900"
+    >
+      {t(locale, 'cookies.accept')}
+    </button>
+    <button
+      type="button"
+      data-cookie-decline
+      class="caps-rule rounded-sm border border-coffee-700/30 bg-transparent px-4 py-2 text-[0.62rem] tracking-[0.24em] text-coffee-900 transition-colors hover:bg-cream-100"
+    >
+      {t(locale, 'cookies.decline')}
+    </button>
+  </div>
+</aside>
+
+<script>
+  const STORAGE_KEY = 'tyr-cookies-consent';
+  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
+  if (banner) {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) {
+      banner.classList.remove('hidden');
+    } else {
+      window.dispatchEvent(new CustomEvent(`cookies:${stored}`));
+    }
+
+    const persist = (value: 'accepted' | 'declined') => {
+      localStorage.setItem(STORAGE_KEY, value);
+      banner.classList.add('hidden');
+      window.dispatchEvent(new CustomEvent(`cookies:${value}`));
+    };
+
+    banner.querySelector('[data-cookie-accept]')?.addEventListener('click', () => persist('accepted'));
+    banner.querySelector('[data-cookie-decline]')?.addEventListener('click', () => persist('declined'));
+  }
+</script>

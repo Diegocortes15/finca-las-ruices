@@ -5,6 +5,7 @@ import { LOCALES, getAlternateUrl } from '@lib/i18n';
 import Navigation from '@components/layout/Navigation.astro';
 import Footer from '@components/layout/Footer.astro';
 import PaperGrain from '@components/ui/PaperGrain.astro';
+import CookieBanner from '@components/ui/CookieBanner.astro';
 
 interface Props {
   locale: Locale;
@@ -56,21 +57,32 @@ const alternates = LOCALES.map((target) => ({
     <meta name="twitter:image" content={ogImageUrl} />
 
     <meta name="theme-color" content="#fbf8f1" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Tomás y Rosalba — Finca Las Ruices" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
     {jsonLd.map((schema) => (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
   </head>
   <body class="relative bg-paper text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-forest-700 focus:px-4 focus:py-2 focus:text-cream-50 focus:caps-rule focus:text-[0.7rem] focus:no-underline"
+    >
+      {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
     <PaperGrain />
     <div class="relative z-10 flex min-h-screen flex-col">
       <Navigation locale={locale} />
-      <main class="flex-1">
+      <main id="main" class="flex-1">
         <slot />
       </main>
       <Footer locale={locale} />
     </div>
+    <CookieBanner locale={locale} />
   </body>
 </html>
