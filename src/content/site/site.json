@@ -1,0 +1,48 @@
+[
+  {
+    "id": "es",
+    "locale": "es",
+    "tagline": "De la Finca Las Ruices a tu taza",
+    "description": "Café de origen único cultivado y procesado por Tomás y Rosalba en la Finca Las Ruices, Gama, Cundinamarca, Colombia.",
+    "whatsapp": {
+      "number": "573000000000",
+      "defaultMessage": "Hola Tomás y Rosalba, me gustaría pedir café de la Finca Las Ruices."
+    },
+    "email": "hola@cafetomasyrosalba.com",
+    "socials": {
+      "instagram": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "location": {
+      "town": "Gama",
+      "department": "Cundinamarca",
+      "country": "Colombia",
+      "coordinates": { "lat": 4.7667, "lng": -73.5333 },
+      "mapEmbedSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31791.9!2d-73.5333!3d4.7667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDYnMDAuMCJOIDczwrAzMicwMC4wIlc!5e0!3m2!1ses!2sco!4v1700000000000"
+    }
+  },
+  {
+    "id": "en",
+    "locale": "en",
+    "tagline": "From Finca Las Ruices to your cup",
+    "description": "Single-origin coffee grown and processed by Tomás and Rosalba at Finca Las Ruices, Gama, Cundinamarca, Colombia.",
+    "whatsapp": {
+      "number": "573000000000",
+      "defaultMessage": "Hi Tomás and Rosalba, I would like to order coffee from Finca Las Ruices."
+    },
+    "email": "hello@cafetomasyrosalba.com",
+    "socials": {
+      "instagram": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "location": {
+      "town": "Gama",
+      "department": "Cundinamarca",
+      "country": "Colombia",
+      "coordinates": { "lat": 4.7667, "lng": -73.5333 },
+      "mapEmbedSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31791.9!2d-73.5333!3d4.7667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDYnMDAuMCJOIDczwrAzMicwMC4wIlc!5e0!3m2!1sen!2sco!4v1700000000000"
+    }
+  }
+]

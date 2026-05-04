@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@theme {
+  --color-cream-50: #faf6ee;
+  --color-cream-100: #f3ecdb;
+  --color-cream-200: #e8dfc9;
+  --color-cream-300: #d8caa8;
+  --color-cream-400: #c4b186;
+
+  --color-forest-50: #eaefe6;
+  --color-forest-100: #c8d4be;
+  --color-forest-300: #6e8262;
+  --color-forest-500: #3f5836;
+  --color-forest-700: #2d4a2a;
+  --color-forest-900: #1c2f1a;
+
+  --color-gold-300: #e6cf95;
+  --color-gold-400: #d6ba73;
+  --color-gold-500: #c7a85c;
+  --color-gold-600: #a88940;
+  --color-gold-700: #7d6429;
+
+  --color-coffee-300: #b89673;
+  --color-coffee-500: #8a6a45;
+  --color-coffee-700: #6b4f2a;
+  --color-coffee-900: #3e2c14;
+
+  --color-ink: #2a1f12;
+  --color-paper: #fbf8f1;
+
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.5rem;
+  --text-6xl: 4.5rem;
+  --text-7xl: 6rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-soft: 0 1px 3px rgb(42 31 18 / 0.06), 0 4px 12px rgb(42 31 18 / 0.04);
+  --shadow-warm: 0 4px 16px rgb(107 79 42 / 0.12), 0 12px 32px rgb(107 79 42 / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  body {
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-forest-700);
+  }
+
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}

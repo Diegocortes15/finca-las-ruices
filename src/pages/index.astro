@@ -1,0 +1,71 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildOrganizationSchema, buildProductSchema } from '@lib/seo';
+import { t } from '@lib/i18n';
+
+const locale = 'es' as const;
+
+const site = await getEntry('site', locale);
+const biography = await getEntry('biography', locale);
+const farm = await getEntry('farm', locale);
+const product = await getEntry('product', locale);
+const allProcess = await getCollection('process', ({ data }) => data.locale === locale);
+const processSteps = allProcess.sort((a, b) => a.data.order - b.data.order);
+
+if (!site || !biography || !farm || !product) {
+  throw new Error(`Missing content for locale "${locale}"`);
+}
+
+const orgSchema = buildOrganizationSchema({
+  name: 'Café Tomás y Rosalba',
+  description: site.data.description,
+  url: 'https://cafetomasyrosalba.com',
+  email: site.data.email,
+  town: site.data.location.town,
+  department: site.data.location.department,
+  country: site.data.location.country,
+  lat: site.data.location.coordinates.lat,
+  lng: site.data.location.coordinates.lng,
+});
+
+const productSchema = buildProductSchema({
+  name: product.data.name,
+  description: site.data.description,
+  brandName: 'Café Tomás y Rosalba',
+  countryOfOrigin: site.data.location.country,
+});
+---
+
+<BaseLayout
+  locale={locale}
+  title={`Café Tomás y Rosalba — ${site.data.tagline}`}
+  description={site.data.description}
+  jsonLd={[orgSchema, productSchema]}
+>
+  <main class="mx-auto max-w-3xl px-6 py-24">
+    <p class="font-display text-gold-600 uppercase tracking-[0.3em] text-sm">
+      M1 · Scaffold smoke test
+    </p>
+    <h1 class="font-display text-5xl mt-4 text-forest-700">
+      {site.data.tagline}
+    </h1>
+    <p class="mt-6 text-lg text-coffee-700">{site.data.description}</p>
+
+    <section class="mt-12 grid gap-4 text-sm text-coffee-900">
+      <p><strong>Biografía:</strong> {biography.data.heading}</p>
+      <p><strong>Finca:</strong> {farm.data.heading}</p>
+      <p><strong>Producto:</strong> {product.data.name}</p>
+      <p>
+        <strong>Pasos del proceso:</strong>
+        {processSteps.map((step) => step.data.title).join(' · ')}
+      </p>
+      <p><strong>WhatsApp:</strong> {site.data.whatsapp.number}</p>
+      <p><strong>Idioma actual:</strong> {locale} · <a href="/en" class="text-gold-600 underline">{t(locale, 'lang.switch')}</a></p>
+    </section>
+
+    <p class="mt-16 text-xs text-coffee-500 italic">
+      Esta página es solo una validación del scaffold (M1). Las secciones reales (Hero, Bio, Finca, Proceso, Producto, Contacto) llegan en M2–M4.
+    </p>
+  </main>
+</BaseLayout>
