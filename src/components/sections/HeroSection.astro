@@ -1,0 +1,106 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import type { Locale } from '@lib/i18n';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+import WhatsAppButton from '@components/ui/WhatsAppButton.astro';
+
+interface Props {
+  locale: Locale;
+  tagline: string;
+  whatsappNumber: string;
+  whatsappMessage: string;
+}
+
+const { locale, tagline, whatsappNumber, whatsappMessage } = Astro.props;
+
+const labels = {
+  es: {
+    eyebrow: 'Desde MMXXI · Café de Finca · Gama, Cundinamarca',
+    spec: 'Grano entero · Tostado medio · Origen único',
+    cta: 'Pedir por WhatsApp',
+    secondary: 'Conoce nuestra historia',
+    scroll: 'Continuar',
+  },
+  en: {
+    eyebrow: 'Since MMXXI · Estate Coffee · Gama, Cundinamarca',
+    spec: 'Whole bean · Medium roast · Single origin',
+    cta: 'Order on WhatsApp',
+    secondary: 'Read our story',
+    scroll: 'Continue',
+  },
+} as const;
+
+const L = labels[locale];
+---
+
+<section
+  id="top"
+  class="relative isolate px-6 pt-24 pb-32 sm:pt-32 sm:pb-40"
+  aria-labelledby="hero-heading"
+>
+  <BotanicalDivider
+    variant="laurel"
+    class="absolute left-1/2 top-12 hidden h-24 w-56 -translate-x-1/2 text-gold-500/40 sm:block"
+  />
+
+  <div class="relative mx-auto max-w-3xl text-center">
+    <p class="eyebrow drift-in" style="animation-delay: 80ms">
+      {L.eyebrow}
+    </p>
+
+    <h1
+      id="hero-heading"
+      class="script-italic mt-12 text-5xl leading-[0.95] text-forest-700 drift-in sm:mt-16 sm:text-7xl md:text-[7.5rem]"
+      style="animation-delay: 200ms"
+    >
+      Tomás <span class="text-gold-600">&amp;</span> Rosalba
+    </h1>
+
+    <BotanicalDivider
+      variant="branch"
+      class="mx-auto mt-10 h-8 w-72 text-gold-600 drift-in"
+    />
+
+    <p
+      class="mt-6 font-display text-xl text-coffee-700 drift-in sm:text-2xl md:text-3xl"
+      style="animation-delay: 380ms"
+    >
+      {tagline}
+    </p>
+
+    <p
+      class="caps-rule mt-8 text-[0.68rem] text-coffee-700 drift-in"
+      style="animation-delay: 480ms"
+    >
+      {L.spec}
+    </p>
+
+    <div
+      class="mt-12 flex flex-col items-center justify-center gap-4 drift-in sm:flex-row sm:gap-5"
+      style="animation-delay: 600ms"
+    >
+      <WhatsAppButton
+        number={whatsappNumber}
+        message={whatsappMessage}
+        label={L.cta}
+        variant="primary"
+      />
+      <a
+        href="#historia"
+        class="caps-rule editorial-link editorial-link-underline inline-flex items-center gap-2 px-3 py-3 text-[0.72rem] tracking-[0.28em] text-forest-700"
+      >
+        {L.secondary}
+        <ChevronDown class="h-3.5 w-3.5 stroke-[1.4] animate-pulse" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  <a
+    href="#historia"
+    class="absolute left-1/2 bottom-6 hidden -translate-x-1/2 flex-col items-center gap-2 text-gold-700 sm:flex"
+    aria-label={L.scroll}
+  >
+    <span class="block h-10 w-px bg-gradient-to-b from-transparent to-gold-500"></span>
+    <span class="caps-rule text-[0.55rem] text-coffee-700">{L.scroll}</span>
+  </a>
+</section>

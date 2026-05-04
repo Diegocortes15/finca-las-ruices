@@ -1,0 +1,94 @@
+---
+import { MapPin, ExternalLink } from '@lucide/astro';
+
+interface Props {
+  embedSrc: string;
+  title: string;
+  loadLabel: string;
+  externalLabel: string;
+  externalHref: string;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  embedSrc,
+  title,
+  loadLabel,
+  externalLabel,
+  externalHref,
+  caption,
+  class: className = '',
+} = Astro.props;
+---
+
+<figure
+  class:list={[
+    'relative w-full overflow-hidden rounded-sm border border-gold-500/35 bg-cream-100/40 shadow-warm',
+    className,
+  ]}
+  data-map-root
+  data-embed-src={embedSrc}
+  data-title={title}
+>
+  <div class="aspect-[16/10] w-full" data-map-slot>
+    <button
+      type="button"
+      data-map-trigger
+      class="group flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center transition-colors hover:bg-cream-100/80"
+    >
+      <span class="flex h-12 w-12 items-center justify-center rounded-full border border-gold-500/60 text-forest-700 transition-transform duration-300 group-hover:scale-110">
+        <MapPin class="h-5 w-5 stroke-[1.4]" aria-hidden="true" />
+      </span>
+      <span class="caps-rule text-[0.7rem] text-forest-700">{loadLabel}</span>
+      {caption && (
+        <span class="script-italic text-sm text-coffee-700 max-w-[36ch]">
+          {caption}
+        </span>
+      )}
+    </button>
+  </div>
+
+  <figcaption class="flex items-center justify-between gap-4 border-t border-gold-500/30 bg-cream-50/80 px-5 py-3">
+    {caption && (
+      <span class="caps-rule text-[0.62rem] text-coffee-700 truncate">
+        {caption}
+      </span>
+    )}
+    <a
+      href={externalHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group inline-flex items-center gap-1.5 caps-rule text-[0.62rem] text-forest-700 hover:text-gold-700"
+    >
+      {externalLabel}
+      <ExternalLink class="h-3 w-3 stroke-[1.4] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    </a>
+  </figcaption>
+</figure>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>('[data-map-root]');
+
+  roots.forEach((root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('[data-map-trigger]');
+    const slot = root.querySelector<HTMLDivElement>('[data-map-slot]');
+    const embedSrc = root.dataset.embedSrc;
+    const title = root.dataset.title ?? '';
+
+    if (!trigger || !slot || !embedSrc) return;
+
+    trigger.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = embedSrc;
+      iframe.title = title;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allow = 'fullscreen';
+      iframe.className = 'h-full w-full border-0';
+
+      slot.replaceChildren(iframe);
+      window.dispatchEvent(new CustomEvent('map:loaded'));
+    });
+  });
+</script>

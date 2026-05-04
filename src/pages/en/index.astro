@@ -3,6 +3,9 @@ import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { buildOrganizationSchema, buildProductSchema } from '@lib/seo';
 import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+import HeroSection from '@components/sections/HeroSection.astro';
+import BiographySection from '@components/sections/BiographySection.astro';
+import FarmSection from '@components/sections/FarmSection.astro';
 
 const locale = 'en' as const;
 
@@ -36,11 +39,9 @@ const productSchema = buildProductSchema({
   countryOfOrigin: site.data.location.country,
 });
 
-const sections = [
-  { roman: 'I', title: biography.data.heading, subtitle: biography.data.subheading, anchor: 'historia' },
-  { roman: 'II', title: farm.data.heading, subtitle: farm.data.subheading, anchor: 'finca' },
-  { roman: 'III', title: 'The process', subtitle: processSteps.map((s) => s.data.title).join(' · '), anchor: 'proceso' },
-  { roman: 'IV', title: 'The coffee', subtitle: product.data.profileNotes.join(' · '), anchor: 'cafe' },
+const upcomingSections = [
+  { roman: 'III', title: 'The Process', subtitle: processSteps.map((s) => s.data.title).join(' · '), anchor: 'proceso' },
+  { roman: 'IV', title: 'The Coffee', subtitle: product.data.profileNotes.join(' · '), anchor: 'cafe' },
   { roman: 'V', title: 'Order directly', subtitle: 'A conversation without middlemen, on WhatsApp', anchor: 'pedir' },
 ];
 ---
@@ -51,41 +52,19 @@ const sections = [
   description={site.data.description}
   jsonLd={[orgSchema, productSchema]}
 >
-  <section class="relative px-6 pt-20 pb-32 sm:pt-28 sm:pb-40">
-    <div class="mx-auto max-w-3xl text-center">
-      <p class="eyebrow drift-in" style="animation-delay: 80ms">
-        Since MMXXI · Estate Coffee · Gama, Cundinamarca
-      </p>
+  <HeroSection
+    locale={locale}
+    tagline={site.data.tagline}
+    whatsappNumber={site.data.whatsapp.number}
+    whatsappMessage={site.data.whatsapp.defaultMessage}
+  />
 
-      <h1 class="script-italic mt-8 text-5xl leading-[0.95] text-forest-700 sm:text-7xl drift-in" style="animation-delay: 200ms">
-        Tomás <span class="text-gold-600">&amp;</span> Rosalba
-      </h1>
+  <BiographySection locale={locale} entry={biography} />
 
-      <p class="mt-6 font-display text-xl text-coffee-700 sm:text-2xl drift-in" style="animation-delay: 380ms">
-        {site.data.tagline}
-      </p>
+  <FarmSection locale={locale} entry={farm} location={site.data.location} />
 
-      <BotanicalDivider
-        variant="branch"
-        class="mx-auto mt-10 h-8 w-64 text-gold-600 drift-in"
-      />
-
-      <p class="caps-rule mt-6 text-[0.68rem] text-coffee-700 drift-in" style="animation-delay: 560ms">
-        Whole bean · Medium roast · Single origin
-      </p>
-    </div>
-  </section>
-
-  <hr class="hairline-rule mx-auto w-full max-w-md" />
-
-  <section class="mx-auto max-w-3xl px-6 py-20 text-center">
-    <p class="script-italic text-2xl text-coffee-700 sm:text-3xl">
-      “{biography.data.pullQuote}”
-    </p>
-  </section>
-
-  <div class="space-y-32 px-6 pb-32 sm:space-y-40 sm:pb-40">
-    {sections.map((section) => (
+  <div class="space-y-32 px-6 py-24 sm:space-y-40 sm:py-32">
+    {upcomingSections.map((section) => (
       <section
         id={section.anchor}
         class="mx-auto max-w-3xl scroll-mt-32 text-center"

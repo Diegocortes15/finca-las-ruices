@@ -1,0 +1,61 @@
+---
+import BotanicalDivider from './BotanicalDivider.astro';
+
+type Variant = 'portrait' | 'landscape' | 'square';
+
+interface Props {
+  variant?: Variant;
+  caption: string;
+  pendingNote?: string;
+  class?: string;
+}
+
+const {
+  variant = 'portrait',
+  caption,
+  pendingNote,
+  class: className = '',
+} = Astro.props;
+
+const aspect: Record<Variant, string> = {
+  portrait: 'aspect-[3/4]',
+  landscape: 'aspect-[16/10]',
+  square: 'aspect-square',
+};
+---
+
+<figure
+  class:list={[
+    'relative w-full overflow-hidden rounded-sm border border-gold-500/35 bg-cream-100/60 shadow-warm',
+    aspect[variant],
+    className,
+  ]}
+  aria-label={caption}
+>
+  <span
+    class="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-gold-600/70"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-gold-600/70"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-l border-b border-gold-600/70"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-r border-b border-gold-600/70"
+    aria-hidden="true"
+  ></span>
+
+  <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+    <BotanicalDivider variant="laurel" class="h-12 w-28 text-gold-600/65" />
+    <p class="caps-rule text-[0.62rem] text-coffee-700">{caption}</p>
+    {pendingNote && (
+      <p class="script-italic text-sm text-coffee-500 max-w-[28ch]">
+        {pendingNote}
+      </p>
+    )}
+  </div>
+</figure>

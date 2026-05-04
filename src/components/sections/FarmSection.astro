@@ -1,0 +1,137 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Mountain, Calendar, MapPin } from '@lucide/astro';
+import type { Locale } from '@lib/i18n';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+import MapEmbed from '@components/media/MapEmbed.astro';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'farm'>;
+  location: {
+    town: string;
+    department: string;
+    country: string;
+    coordinates: { lat: number; lng: number };
+    mapEmbedSrc: string;
+  };
+}
+
+const { locale, entry, location } = Astro.props;
+const { Content } = await render(entry);
+
+const labels = {
+  es: {
+    eyebrow: 'II · La Finca',
+    statsAltitude: 'Altitud',
+    statsAltitudeUnit: 'm s. n. m.',
+    statsFounded: 'Fundada',
+    statsLocation: 'Ubicación',
+    mapTitle: `Mapa de ${location.town}, ${location.department}`,
+    mapLoad: 'Cargar mapa interactivo',
+    mapExternal: 'Ver en Google Maps',
+    mapCaption: `${location.town}, ${location.department}, ${location.country}`,
+    mapPrivacy: 'Cargar el mapa habilita cookies de Google Maps.',
+  },
+  en: {
+    eyebrow: 'II · The Farm',
+    statsAltitude: 'Altitude',
+    statsAltitudeUnit: 'm a. s. l.',
+    statsFounded: 'Founded',
+    statsLocation: 'Location',
+    mapTitle: `Map of ${location.town}, ${location.department}`,
+    mapLoad: 'Load interactive map',
+    mapExternal: 'View on Google Maps',
+    mapCaption: `${location.town}, ${location.department}, ${location.country}`,
+    mapPrivacy: 'Loading the map enables Google Maps cookies.',
+  },
+} as const;
+
+const L = labels[locale];
+
+const externalMapHref = `https://www.google.com/maps/search/?api=1&query=${location.coordinates.lat},${location.coordinates.lng}`;
+---
+
+<section
+  id="finca"
+  class="relative scroll-mt-32 bg-cream-50/50 px-6 py-24 sm:py-32"
+  aria-labelledby="farm-heading"
+>
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center">
+      <p class="eyebrow">{L.eyebrow}</p>
+      <h2
+        id="farm-heading"
+        class="font-display mt-4 text-4xl leading-tight text-forest-700 sm:text-5xl md:text-6xl"
+      >
+        {entry.data.heading}
+      </h2>
+      {entry.data.subheading && (
+        <p class="script-italic mt-3 text-xl text-coffee-700 sm:text-2xl">
+          {entry.data.subheading}
+        </p>
+      )}
+      <BotanicalDivider
+        variant="branch"
+        class="mx-auto mt-8 h-6 w-48 text-gold-600/80"
+      />
+    </div>
+
+    <dl
+      class="mt-14 grid gap-px overflow-hidden rounded-sm border border-gold-500/35 bg-gold-500/30 sm:grid-cols-3"
+    >
+      {entry.data.altitudeMasl !== undefined && (
+        <div class="bg-cream-50/90 p-6 text-center">
+          <Mountain class="mx-auto h-5 w-5 stroke-[1.4] text-gold-600" aria-hidden="true" />
+          <dt class="caps-rule mt-3 text-[0.62rem] text-coffee-700">{L.statsAltitude}</dt>
+          <dd class="font-display mt-1 text-3xl text-forest-700">
+            {entry.data.altitudeMasl}
+            <span class="ml-1 text-sm text-coffee-700">{L.statsAltitudeUnit}</span>
+          </dd>
+        </div>
+      )}
+      {entry.data.foundedYear !== undefined && (
+        <div class="bg-cream-50/90 p-6 text-center">
+          <Calendar class="mx-auto h-5 w-5 stroke-[1.4] text-gold-600" aria-hidden="true" />
+          <dt class="caps-rule mt-3 text-[0.62rem] text-coffee-700">{L.statsFounded}</dt>
+          <dd class="font-display mt-1 text-3xl text-forest-700">
+            {entry.data.foundedYear}
+          </dd>
+        </div>
+      )}
+      <div class="bg-cream-50/90 p-6 text-center">
+        <MapPin class="mx-auto h-5 w-5 stroke-[1.4] text-gold-600" aria-hidden="true" />
+        <dt class="caps-rule mt-3 text-[0.62rem] text-coffee-700">{L.statsLocation}</dt>
+        <dd class="font-display mt-1 text-2xl text-forest-700 leading-tight">
+          {location.town}
+          <span class="block text-sm text-coffee-700">{location.department}</span>
+        </dd>
+      </div>
+    </dl>
+
+    <div
+      class="prose-farm mt-14 mx-auto max-w-prose space-y-5 font-body text-base leading-[1.8] text-coffee-900 sm:text-lg"
+    >
+      <Content />
+    </div>
+
+    <div class="mt-14">
+      <MapEmbed
+        embedSrc={location.mapEmbedSrc}
+        title={L.mapTitle}
+        loadLabel={L.mapLoad}
+        externalLabel={L.mapExternal}
+        externalHref={externalMapHref}
+        caption={L.mapCaption}
+      />
+      <p class="mt-3 text-center text-xs italic text-coffee-500">{L.mapPrivacy}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prose-farm :global(p) {
+    text-align: justify;
+    hyphens: auto;
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import type { Locale } from '@lib/i18n';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+import PhotoPlaceholder from '@components/ui/PhotoPlaceholder.astro';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'biography'>;
+}
+
+const { locale, entry } = Astro.props;
+const { Content } = await render(entry);
+
+const labels = {
+  es: { eyebrow: 'I · Historia', placeholder: 'Retrato pendiente', placeholderNote: 'Sesión fotográfica en la finca · pendiente del cliente' },
+  en: { eyebrow: 'I · Story', placeholder: 'Portrait pending', placeholderNote: 'Photo session at the farm · pending from the client' },
+} as const;
+
+const L = labels[locale];
+---
+
+<section
+  id="historia"
+  class="relative scroll-mt-32 px-6 py-24 sm:py-32"
+  aria-labelledby="biography-heading"
+>
+  <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-16">
+    <div class="relative lg:sticky lg:top-32">
+      <PhotoPlaceholder
+        variant="portrait"
+        caption={L.placeholder}
+        pendingNote={L.placeholderNote}
+      />
+      <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-700">
+        Finca Las Ruices · Gama
+      </p>
+    </div>
+
+    <div>
+      <p class="eyebrow">{L.eyebrow}</p>
+
+      <h2
+        id="biography-heading"
+        class="font-display mt-4 text-4xl leading-tight text-forest-700 sm:text-5xl md:text-6xl"
+      >
+        {entry.data.heading}
+      </h2>
+
+      {entry.data.subheading && (
+        <p class="script-italic mt-3 text-xl text-coffee-700 sm:text-2xl">
+          {entry.data.subheading}
+        </p>
+      )}
+
+      <BotanicalDivider
+        variant="branch"
+        class="mt-8 h-6 w-48 text-gold-600/80"
+      />
+
+      <div
+        class="prose-bio mt-8 max-w-prose space-y-5 font-body text-base leading-[1.8] text-coffee-900 sm:text-lg"
+      >
+        <Content />
+      </div>
+
+      {entry.data.pullQuote && (
+        <blockquote
+          class="mt-12 border-l-2 border-gold-500/60 pl-6 italic"
+        >
+          <p class="script-italic text-2xl leading-snug text-forest-700 sm:text-3xl">
+            &ldquo;{entry.data.pullQuote}&rdquo;
+          </p>
+          <footer class="caps-rule mt-3 text-[0.65rem] text-coffee-700">
+            — Tomás &amp; Rosalba
+          </footer>
+        </blockquote>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .prose-bio :global(p:first-of-type::first-letter) {
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    font-weight: 600;
+    color: var(--color-forest-700);
+    float: left;
+    line-height: 0.85;
+    margin-right: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .prose-bio :global(p) {
+    text-align: justify;
+    hyphens: auto;
+  }
+</style>

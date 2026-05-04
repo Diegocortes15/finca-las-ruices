@@ -1,0 +1,52 @@
+---
+import { ArrowUpRight, MessageCircle } from '@lucide/astro';
+import { buildWhatsAppUrl } from '@adapters/whatsapp';
+
+type Variant = 'primary' | 'ghost';
+
+interface Props {
+  number: string;
+  message?: string;
+  label: string;
+  variant?: Variant;
+  class?: string;
+}
+
+const {
+  number,
+  message,
+  label,
+  variant = 'primary',
+  class: className = '',
+} = Astro.props;
+
+const href = buildWhatsAppUrl({ number, message });
+
+const variants: Record<Variant, string> = {
+  primary:
+    'bg-forest-700 text-cream-50 border border-forest-700 shadow-soft hover:bg-forest-900 hover:text-gold-300 hover:shadow-warm',
+  ghost:
+    'bg-transparent text-forest-700 border border-forest-700/40 hover:border-gold-500 hover:text-forest-900 hover:bg-cream-100/60',
+};
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    'group relative inline-flex items-center gap-3 rounded-sm px-7 py-4 caps-rule text-[0.72rem] tracking-[0.28em] transition-all duration-300 ease-out',
+    variants[variant],
+    className,
+  ]}
+  data-event="whatsapp-cta"
+>
+  <MessageCircle class="h-4 w-4 stroke-[1.4]" aria-hidden="true" />
+  <span class="relative">
+    {label}
+  </span>
+  <ArrowUpRight
+    class="h-3.5 w-3.5 stroke-[1.4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    aria-hidden="true"
+  />
+</a>
