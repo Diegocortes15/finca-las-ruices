@@ -2,10 +2,12 @@
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { buildOrganizationSchema, buildProductSchema } from '@lib/seo';
-import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
 import HeroSection from '@components/sections/HeroSection.astro';
 import BiographySection from '@components/sections/BiographySection.astro';
 import FarmSection from '@components/sections/FarmSection.astro';
+import ProcessSection from '@components/sections/ProcessSection.astro';
+import ProductSection from '@components/sections/ProductSection.astro';
+import ContactSection from '@components/sections/ContactSection.astro';
 
 const locale = 'en' as const;
 
@@ -13,8 +15,7 @@ const site = await getEntry('site', locale);
 const biography = await getEntry('biography', locale);
 const farm = await getEntry('farm', locale);
 const product = await getEntry('product', locale);
-const allProcess = await getCollection('process', ({ data }) => data.locale === locale);
-const processSteps = allProcess.sort((a, b) => a.data.order - b.data.order);
+const processSteps = await getCollection('process', ({ data }) => data.locale === locale);
 
 if (!site || !biography || !farm || !product) {
   throw new Error(`Missing content for locale "${locale}"`);
@@ -38,12 +39,6 @@ const productSchema = buildProductSchema({
   brandName: 'Café Tomás y Rosalba',
   countryOfOrigin: site.data.location.country,
 });
-
-const upcomingSections = [
-  { roman: 'III', title: 'The Process', subtitle: processSteps.map((s) => s.data.title).join(' · '), anchor: 'proceso' },
-  { roman: 'IV', title: 'The Coffee', subtitle: product.data.profileNotes.join(' · '), anchor: 'cafe' },
-  { roman: 'V', title: 'Order directly', subtitle: 'A conversation without middlemen, on WhatsApp', anchor: 'pedir' },
-];
 ---
 
 <BaseLayout
@@ -63,37 +58,20 @@ const upcomingSections = [
 
   <FarmSection locale={locale} entry={farm} location={site.data.location} />
 
-  <div class="space-y-32 px-6 py-24 sm:space-y-40 sm:py-32">
-    {upcomingSections.map((section) => (
-      <section
-        id={section.anchor}
-        class="mx-auto max-w-3xl scroll-mt-32 text-center"
-        aria-labelledby={`heading-${section.anchor}`}
-      >
-        <p class="caps-rule text-gold-600 text-[0.68rem]">
-          {section.roman} · {section.title}
-        </p>
-        <h2
-          id={`heading-${section.anchor}`}
-          class="font-display mt-4 text-4xl text-forest-700 sm:text-5xl"
-        >
-          {section.title}
-        </h2>
-        {section.subtitle && (
-          <p class="script-italic mt-3 text-lg text-coffee-700 sm:text-xl">
-            {section.subtitle}
-          </p>
-        )}
+  <ProcessSection locale={locale} steps={processSteps} />
 
-        <BotanicalDivider
-          variant="flourish"
-          class="mx-auto mt-8 h-4 w-48 text-gold-600/70"
-        />
+  <ProductSection
+    locale={locale}
+    entry={product}
+    whatsappNumber={site.data.whatsapp.number}
+    whatsappMessage={site.data.whatsapp.defaultMessage}
+  />
 
-        <p class="mt-6 text-sm italic text-coffee-500">
-          Section in progress — full narrative, photography, and media in upcoming milestones.
-        </p>
-      </section>
-    ))}
-  </div>
+  <ContactSection
+    locale={locale}
+    whatsappNumber={site.data.whatsapp.number}
+    whatsappMessage={site.data.whatsapp.defaultMessage}
+    email={site.data.email}
+    socials={site.data.socials}
+  />
 </BaseLayout>

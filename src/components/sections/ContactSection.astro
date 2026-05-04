@@ -1,0 +1,142 @@
+---
+import { Mail } from '@lucide/astro';
+import type { Locale } from '@lib/i18n';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+import WhatsAppButton from '@components/ui/WhatsAppButton.astro';
+import SocialIcon from '@components/ui/SocialIcon.astro';
+
+interface Props {
+  locale: Locale;
+  whatsappNumber: string;
+  whatsappMessage: string;
+  email: string;
+  socials: {
+    instagram?: string;
+    facebook?: string;
+    tiktok?: string;
+  };
+}
+
+const { locale, whatsappNumber, whatsappMessage, email, socials } = Astro.props;
+
+const labels = {
+  es: {
+    eyebrow: 'V · Pedir',
+    title: 'Una conversación, una bolsa de café',
+    intro: 'Sin carrito, sin checkout. Escríbenos por WhatsApp y coordinamos cantidad, dirección y pago de forma directa.',
+    cta: 'Pedir por WhatsApp',
+    or: 'o si prefieres',
+    emailLabel: 'Escríbenos al correo',
+    socialsLabel: 'Encuéntranos pronto en',
+    soon: 'próximamente',
+    formIntent: 'Para distribuidores y prensa: usa el correo de arriba — un formulario de contacto formal llegará en una próxima iteración.',
+  },
+  en: {
+    eyebrow: 'V · Order',
+    title: 'A conversation, a bag of coffee',
+    intro: 'No cart, no checkout. Message us on WhatsApp and we coordinate quantity, address, and payment directly.',
+    cta: 'Order on WhatsApp',
+    or: 'or if you prefer',
+    emailLabel: 'Email us',
+    socialsLabel: 'Find us soon on',
+    soon: 'coming soon',
+    formIntent: 'For distributors and press: use the email above — a formal contact form is on the roadmap.',
+  },
+} as const;
+
+const L = labels[locale];
+
+const socialLinks = [
+  { kind: 'instagram', label: 'Instagram', href: socials.instagram },
+  { kind: 'facebook', label: 'Facebook', href: socials.facebook },
+  { kind: 'tiktok', label: 'TikTok', href: socials.tiktok },
+] as const;
+---
+
+<section
+  id="pedir"
+  class="relative scroll-mt-32 px-6 py-24 sm:py-32"
+  aria-labelledby="contact-heading"
+>
+  <div class="mx-auto max-w-3xl text-center">
+    <BotanicalDivider
+      variant="laurel"
+      class="mx-auto h-16 w-40 text-gold-600/80"
+    />
+
+    <p class="eyebrow mt-2">{L.eyebrow}</p>
+
+    <h2
+      id="contact-heading"
+      class="font-display mt-4 text-4xl text-forest-700 sm:text-5xl md:text-6xl"
+    >
+      {L.title}
+    </h2>
+
+    <p class="script-italic mt-6 text-xl text-coffee-700 sm:text-2xl">
+      {L.intro}
+    </p>
+
+    <div class="mt-10 flex justify-center">
+      <WhatsAppButton
+        number={whatsappNumber}
+        message={whatsappMessage}
+        label={L.cta}
+        variant="primary"
+        class="text-base px-10 py-5 tracking-[0.3em]"
+      />
+    </div>
+
+    <p class="caps-rule mt-12 text-[0.62rem] text-coffee-700">
+      {L.or}
+    </p>
+
+    <div class="mt-4">
+      <p class="caps-rule text-[0.6rem] text-gold-700">{L.emailLabel}</p>
+      <a
+        href={`mailto:${email}`}
+        class="font-display mt-2 inline-flex items-center gap-2 text-2xl text-forest-700 hover:text-gold-700 sm:text-3xl"
+      >
+        <Mail class="h-5 w-5 stroke-[1.4]" aria-hidden="true" />
+        {email}
+      </a>
+    </div>
+
+    <hr class="hairline-rule mx-auto mt-16 w-full max-w-sm" />
+
+    <div class="mt-10">
+      <p class="caps-rule text-[0.6rem] text-gold-700">{L.socialsLabel}</p>
+      <ul class="mt-5 flex flex-wrap items-center justify-center gap-5" role="list">
+        {socialLinks.map(({ kind, label, href }) => (
+          <li>
+            {href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-2 caps-rule text-[0.65rem] text-forest-700 editorial-link editorial-link-underline pb-1"
+                aria-label={label}
+              >
+                <SocialIcon kind={kind} class="h-4 w-4 text-gold-600" />
+                {label}
+              </a>
+            ) : (
+              <span
+                class="inline-flex items-center gap-2 caps-rule text-[0.65rem] text-coffee-500/80"
+                aria-label={`${label} ${L.soon}`}
+              >
+                <SocialIcon kind={kind} class="h-4 w-4 text-gold-500/60" />
+                {label}
+                <em class="script-italic text-[0.7rem] normal-case tracking-normal">({L.soon})</em>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="mt-12 max-w-prose mx-auto text-xs italic text-coffee-500">
+      {L.formIntent}
+    </p>
+  </div>
+</section>

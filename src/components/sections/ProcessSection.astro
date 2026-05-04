@@ -1,0 +1,124 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Cherry, Droplets, Hourglass, Sun, Flame, Package } from '@lucide/astro';
+import type { Locale } from '@lib/i18n';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+
+interface Props {
+  locale: Locale;
+  steps: CollectionEntry<'process'>[];
+}
+
+const { locale, steps } = Astro.props;
+
+const iconMap = {
+  Cherry,
+  Droplets,
+  Hourglass,
+  Sun,
+  Flame,
+  Package,
+} as const;
+
+type IconKey = keyof typeof iconMap;
+
+function isIconKey(value: string | undefined): value is IconKey {
+  return Boolean(value) && value! in iconMap;
+}
+
+const labels = {
+  es: {
+    eyebrow: 'III · El Proceso',
+    title: 'Del cerezo al sorbo',
+    subtitle: 'Seis pasos, cada uno hecho a mano en la finca',
+  },
+  en: {
+    eyebrow: 'III · The Process',
+    title: 'From cherry to sip',
+    subtitle: 'Six steps, each done by hand at the farm',
+  },
+} as const;
+
+const L = labels[locale];
+
+const ordered = [...steps].sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(
+  ordered.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { entry, Content };
+  })
+);
+---
+
+<section
+  id="proceso"
+  class="relative scroll-mt-32 px-6 py-24 sm:py-32"
+  aria-labelledby="process-heading"
+>
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center">
+      <p class="eyebrow">{L.eyebrow}</p>
+      <h2
+        id="process-heading"
+        class="font-display mt-4 text-4xl text-forest-700 sm:text-5xl md:text-6xl"
+      >
+        {L.title}
+      </h2>
+      <p class="script-italic mt-3 text-xl text-coffee-700 sm:text-2xl">
+        {L.subtitle}
+      </p>
+      <BotanicalDivider
+        variant="branch"
+        class="mx-auto mt-8 h-6 w-48 text-gold-600/80"
+      />
+    </div>
+
+    <ol class="mt-20 space-y-16 sm:space-y-20" role="list">
+      {rendered.map(({ entry, Content }, index) => {
+        const Icon = isIconKey(entry.data.icon) ? iconMap[entry.data.icon] : Cherry;
+        const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'][index] ?? `${index + 1}`;
+        const isLast = index === rendered.length - 1;
+
+        return (
+          <li
+            class="relative grid scroll-mt-32 gap-6 sm:grid-cols-[auto_1fr] sm:gap-12"
+            id={`paso-${entry.data.order}`}
+          >
+            <div class="relative flex sm:flex-col sm:items-center">
+              <span
+                class="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-gold-500/60 bg-cream-50/70 text-forest-700 shadow-warm"
+                aria-hidden="true"
+              >
+                <Icon class="h-7 w-7 stroke-[1.4]" />
+              </span>
+              {!isLast && (
+                <span
+                  class="ml-6 mt-0 h-px flex-1 self-center bg-gradient-to-r from-gold-500/50 to-transparent sm:ml-0 sm:mt-3 sm:h-24 sm:w-px sm:flex-none sm:bg-gradient-to-b sm:from-gold-500/50 sm:to-transparent"
+                  aria-hidden="true"
+                ></span>
+              )}
+            </div>
+
+            <article class="pb-2">
+              <p class="caps-rule text-[0.62rem] text-gold-700">
+                Paso {roman}
+              </p>
+              <h3 class="font-display mt-2 text-3xl text-forest-700 sm:text-4xl">
+                {entry.data.title}
+              </h3>
+              <div class="prose-step mt-4 max-w-prose font-body text-base leading-[1.8] text-coffee-900 sm:text-lg">
+                <Content />
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .prose-step :global(p) {
+    margin: 0;
+  }
+</style>

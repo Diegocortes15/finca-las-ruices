@@ -1,0 +1,145 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import type { Locale } from '@lib/i18n';
+import BotanicalDivider from '@components/ui/BotanicalDivider.astro';
+import PhotoPlaceholder from '@components/ui/PhotoPlaceholder.astro';
+import WhatsAppButton from '@components/ui/WhatsAppButton.astro';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'product'>;
+  whatsappNumber: string;
+  whatsappMessage: string;
+}
+
+const { locale, entry, whatsappNumber, whatsappMessage } = Astro.props;
+const { Content } = await render(entry);
+
+const labels = {
+  es: {
+    eyebrow: 'IV · El Café',
+    title: 'Una sola cosecha. Una sola promesa.',
+    weight: 'Peso',
+    grind: 'Molienda',
+    roast: 'Tostado',
+    origin: 'Origen',
+    profile: 'Perfil de taza',
+    cta: 'Pedir esta bolsa',
+    photoCaption: 'Empaque pendiente',
+    photoNote: 'Fotografía de producto en alta resolución por entregar',
+  },
+  en: {
+    eyebrow: 'IV · The Coffee',
+    title: 'One harvest. One promise.',
+    weight: 'Weight',
+    grind: 'Grind',
+    roast: 'Roast',
+    origin: 'Origin',
+    profile: 'Tasting notes',
+    cta: 'Order this bag',
+    photoCaption: 'Packaging pending',
+    photoNote: 'High-resolution product photography to be delivered',
+  },
+} as const;
+
+const L = labels[locale];
+---
+
+<section
+  id="cafe"
+  class="relative scroll-mt-32 bg-cream-50/40 px-6 py-24 sm:py-32"
+  aria-labelledby="product-heading"
+>
+  <div class="mx-auto max-w-6xl">
+    <div class="text-center">
+      <p class="eyebrow">{L.eyebrow}</p>
+      <h2
+        id="product-heading"
+        class="font-display mt-4 text-4xl text-forest-700 sm:text-5xl md:text-6xl"
+      >
+        {L.title}
+      </h2>
+      <BotanicalDivider
+        variant="branch"
+        class="mx-auto mt-8 h-6 w-48 text-gold-600/80"
+      />
+    </div>
+
+    <div class="mt-16 grid gap-12 lg:grid-cols-[3fr_4fr] lg:items-center lg:gap-20">
+      <div class="mx-auto w-full max-w-sm lg:max-w-none">
+        <PhotoPlaceholder
+          variant="portrait"
+          caption={L.photoCaption}
+          pendingNote={L.photoNote}
+        />
+        <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-700">
+          {entry.data.name}
+        </p>
+      </div>
+
+      <div>
+        <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gold-500/35 bg-gold-500/30 sm:grid-cols-4">
+          <div class="bg-cream-50/95 p-5 text-center">
+            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.weight}</dt>
+            <dd class="font-display mt-1 text-2xl text-forest-700">
+              {entry.data.weightGrams}
+              <span class="text-sm text-coffee-700">g</span>
+            </dd>
+            <dd class="caps-rule text-[0.55rem] text-coffee-700">
+              {entry.data.weightOunces} oz
+            </dd>
+          </div>
+          <div class="bg-cream-50/95 p-5 text-center">
+            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.grind}</dt>
+            <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
+              {entry.data.grind}
+            </dd>
+          </div>
+          <div class="bg-cream-50/95 p-5 text-center">
+            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.roast}</dt>
+            <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
+              {entry.data.roast}
+            </dd>
+          </div>
+          <div class="bg-cream-50/95 p-5 text-center">
+            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.origin}</dt>
+            <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
+              {entry.data.origin}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-12">
+          <p class="caps-rule text-[0.62rem] text-gold-700">{L.profile}</p>
+          <ul class="mt-4 flex flex-wrap items-center gap-3" role="list">
+            {entry.data.profileNotes.map((note) => (
+              <li class="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-paper px-4 py-1.5 script-italic text-base text-forest-700">
+                <BotanicalDivider variant="bean" class="h-3 w-3 text-gold-600" />
+                {note}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="prose-product mt-10 max-w-prose font-body text-base leading-[1.8] text-coffee-900 sm:text-lg">
+          <Content />
+        </div>
+
+        <div class="mt-10">
+          <WhatsAppButton
+            number={whatsappNumber}
+            message={whatsappMessage}
+            label={L.cta}
+            variant="primary"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prose-product :global(p) {
+    margin: 0 0 1em 0;
+  }
+</style>
