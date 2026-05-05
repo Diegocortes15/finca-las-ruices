@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/700.css";
-@import "@fontsource/cormorant-garamond/400-italic.css";
-@import "@fontsource/cormorant-garamond/500-italic.css";
-@import "@fontsource/cormorant-garamond/600-italic.css";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/500.css";
+@import "@fontsource/eb-garamond/600.css";
+@import "@fontsource/eb-garamond/700.css";
+@import "@fontsource/eb-garamond/400-italic.css";
+@import "@fontsource/eb-garamond/500-italic.css";
+@import "@fontsource/eb-garamond/600-italic.css";
+@import "@fontsource/eb-garamond/700-italic.css";
 @import "@fontsource/lora/400.css";
 @import "@fontsource/lora/400-italic.css";
 @import "@fontsource/lora/500.css";
@@ -41,9 +42,9 @@
   --color-ink: #2a1f12;
   --color-paper: #fbf8f1;
 
-  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-display: "EB Garamond", "Garamond", "Georgia", serif;
   --font-body: "Lora", "Georgia", serif;
-  --font-label: "Cormorant Garamond", "Georgia", serif;
+  --font-label: "EB Garamond", "Garamond", "Georgia", serif;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
