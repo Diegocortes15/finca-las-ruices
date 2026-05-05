@@ -50,7 +50,7 @@ const L = labels[locale];
   aria-labelledby="product-heading"
 >
   <div class="mx-auto max-w-6xl">
-    <div class="text-center">
+    <div class="text-center" data-reveal>
       <p class="eyebrow">{L.eyebrow}</p>
       <h2
         id="product-heading"
@@ -60,33 +60,35 @@ const L = labels[locale];
       </h2>
       <BotanicalDivider
         variant="branch"
-        class="mx-auto mt-8 h-6 w-48 text-gold-600/80"
+        class="mx-auto mt-8 h-6 w-48 text-gold-700/80"
       />
     </div>
 
     <div class="mt-16 grid gap-12 lg:grid-cols-[3fr_4fr] lg:items-center lg:gap-20">
-      <div class="mx-auto w-full max-w-sm lg:max-w-none">
-        <figure class="relative w-full">
+      <div class="mx-auto w-full max-w-sm lg:max-w-none" data-reveal data-reveal-direction="left">
+        <figure class="relative w-full" data-parallax data-parallax-speed="0.05">
           <img
             src="/images/product-bag.png"
             alt={L.productAlt}
             loading="lazy"
             decoding="async"
-            class="mx-auto h-auto w-full max-w-md object-contain drop-shadow-xl"
+            width="600"
+            height="800"
+            class="mx-auto h-auto w-full max-w-md object-contain drop-shadow-xl transition-transform duration-700 hover:scale-[1.02]"
           />
         </figure>
-        <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-700">
+        <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-900">
           {entry.data.name}
         </p>
-        <p class="mt-2 text-center text-[0.65rem] italic text-coffee-500">
+        <p class="mt-2 text-center text-[0.7rem] italic text-coffee-700">
           {L.referential}
         </p>
       </div>
 
-      <div>
+      <div data-reveal data-reveal-direction="right">
         <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gold-500/35 bg-gold-500/30 sm:grid-cols-4">
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.weight}</dt>
+            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.weight}</dt>
             <dd class="font-display mt-1 text-2xl text-forest-700">
               {entry.data.weightGrams}
               <span class="text-sm text-coffee-700">g</span>
@@ -96,19 +98,19 @@ const L = labels[locale];
             </dd>
           </div>
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.grind}</dt>
+            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.grind}</dt>
             <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
               {entry.data.grind}
             </dd>
           </div>
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.roast}</dt>
+            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.roast}</dt>
             <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
               {entry.data.roast}
             </dd>
           </div>
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-700">{L.origin}</dt>
+            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.origin}</dt>
             <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
               {entry.data.origin}
             </dd>
@@ -119,15 +121,15 @@ const L = labels[locale];
           <p class="caps-rule text-[0.62rem] text-gold-700">{L.profile}</p>
           <ul class="mt-4 flex flex-wrap items-center gap-3" role="list">
             {entry.data.profileNotes.map((note) => (
-              <li class="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-paper px-4 py-1.5 script-italic text-base text-forest-700">
-                <BotanicalDivider variant="bean" class="h-3 w-3 text-gold-600" />
+              <li class="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-paper px-4 py-1.5 script-italic text-base text-forest-700 transition-transform duration-300 hover:-translate-y-0.5 hover:border-gold-600">
+                <BotanicalDivider variant="bean" class="h-3 w-3 text-gold-700" />
                 {note}
               </li>
             ))}
           </ul>
         </div>
 
-        <div class="prose-product mt-10 max-w-prose font-body text-base leading-[1.8] text-coffee-900 sm:text-lg">
+        <div class="prose-product mt-10 max-w-prose font-body text-base leading-relaxed text-ink sm:text-lg">
           <Content />
         </div>
 

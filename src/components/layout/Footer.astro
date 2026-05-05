@@ -59,7 +59,7 @@ const hasTiktok = Boolean(site.data.socials.tiktok);
         ariaLabel="Laurel decorativo"
       />
       <p class="script-italic mt-4 text-3xl text-forest-700 sm:text-4xl">
-        Tomás <span class="text-gold-600">&amp;</span> Rosalba
+        Tomás <span class="text-gold-700" aria-hidden="true">&amp;</span><span class="sr-only"> and </span> Rosalba
       </p>
       <p class="eyebrow mt-3">
         Finca Las Ruices · Gama · Cundinamarca
@@ -70,7 +70,7 @@ const hasTiktok = Boolean(site.data.socials.tiktok);
 
     <div class="mt-12 grid gap-10 text-sm text-coffee-900 sm:grid-cols-3">
       <section aria-labelledby="footer-order" class="text-center sm:text-left">
-        <h3 id="footer-order" class="eyebrow text-gold-700">{L.order}</h3>
+        <h3 id="footer-order" class="eyebrow">{L.order}</h3>
         <ul class="mt-4 space-y-2.5">
           <li>
             <a
@@ -94,7 +94,7 @@ const hasTiktok = Boolean(site.data.socials.tiktok);
       </section>
 
       <section aria-labelledby="footer-find" class="text-center">
-        <h3 id="footer-find" class="eyebrow text-gold-700">{L.findUs}</h3>
+        <h3 id="footer-find" class="eyebrow">{L.findUs}</h3>
         <ul class="mt-4 space-y-2.5">
           <li>
             {hasInstagram ? (
@@ -107,7 +107,7 @@ const hasTiktok = Boolean(site.data.socials.tiktok);
                 Instagram
               </a>
             ) : (
-              <span class="text-coffee-500/70">Instagram <em class="script-italic text-xs">({L.soon})</em></span>
+              <span class="text-coffee-700/85">Instagram <em class="script-italic text-xs">({L.soon})</em></span>
             )}
           </li>
           <li>
@@ -121,7 +121,7 @@ const hasTiktok = Boolean(site.data.socials.tiktok);
                 Facebook
               </a>
             ) : (
-              <span class="text-coffee-500/70">Facebook <em class="script-italic text-xs">({L.soon})</em></span>
+              <span class="text-coffee-700/85">Facebook <em class="script-italic text-xs">({L.soon})</em></span>
             )}
           </li>
           <li>
@@ -135,14 +135,14 @@ const hasTiktok = Boolean(site.data.socials.tiktok);
                 TikTok
               </a>
             ) : (
-              <span class="text-coffee-500/70">TikTok <em class="script-italic text-xs">({L.soon})</em></span>
+              <span class="text-coffee-700/85">TikTok <em class="script-italic text-xs">({L.soon})</em></span>
             )}
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="footer-place" class="text-center sm:text-right">
-        <h3 id="footer-place" class="eyebrow text-gold-700">{L.place}</h3>
+        <h3 id="footer-place" class="eyebrow">{L.place}</h3>
         <address class="not-italic mt-4 space-y-1 leading-relaxed">
           <p>{site.data.location.town}</p>
           <p>{site.data.location.department}</p>

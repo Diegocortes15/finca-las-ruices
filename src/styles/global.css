@@ -4,11 +4,13 @@
 @import "@fontsource/cormorant-garamond/500.css";
 @import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
 @import "@fontsource/lora/400.css";
 @import "@fontsource/lora/400-italic.css";
 @import "@fontsource/lora/500.css";
 @import "@fontsource/lora/600.css";
-@import "@fontsource/lora/700.css";
 
 @theme {
   --color-cream-50: #faf6ee;
@@ -29,6 +31,7 @@
   --color-gold-500: #c7a85c;
   --color-gold-600: #a88940;
   --color-gold-700: #7d6429;
+  --color-gold-800: #5c4a1f;
 
   --color-coffee-300: #b89673;
   --color-coffee-500: #8a6a45;
@@ -44,9 +47,9 @@
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.5rem;
@@ -65,22 +68,40 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: var(--font-body);
     color: var(--color-ink);
     background: var(--color-paper);
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
   body {
     font-feature-settings: "kern", "liga", "calt";
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  p {
+    line-height: 1.7;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: -0.01em;
+    line-height: 1.15;
     color: var(--color-forest-700);
   }
 
@@ -99,11 +120,11 @@
 @utility eyebrow {
   font-family: var(--font-label);
   font-style: normal;
-  font-weight: 500;
-  font-size: 0.75rem;
+  font-weight: 600;
+  font-size: 0.78rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--color-gold-600);
+  color: var(--color-gold-700);
 }
 
 @utility caps-rule {
@@ -116,7 +137,8 @@
 @utility script-italic {
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
+  font-synthesis: none;
 }
 
 @utility hairline-rule {
@@ -170,11 +192,49 @@
 
 .drift-in { animation: drift-down 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal][data-reveal-direction="left"] {
+  transform: translateX(-32px);
+}
+
+[data-reveal][data-reveal-direction="right"] {
+  transform: translateX(32px);
+}
+
+[data-reveal][data-reveal-direction="scale"] {
+  transform: scale(0.96);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+[data-parallax] {
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-parallax] {
+    transform: none !important;
   }
 }

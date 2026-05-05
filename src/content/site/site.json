@@ -18,8 +18,8 @@
       "town": "Gama",
       "department": "Cundinamarca",
       "country": "Colombia",
-      "coordinates": { "lat": 4.7667, "lng": -73.5333 },
-      "mapEmbedSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31791.9!2d-73.5333!3d4.7667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDYnMDAuMCJOIDczwrAzMicwMC4wIlc!5e0!3m2!1ses!2sco!4v1700000000000"
+      "coordinates": { "lat": 4.7620383, "lng": -73.6128959 },
+      "mapEmbedSrc": "https://maps.google.com/maps?q=4.7620383,-73.6128959&z=15&hl=es&output=embed"
     }
   },
   {
@@ -41,8 +41,8 @@
       "town": "Gama",
       "department": "Cundinamarca",
       "country": "Colombia",
-      "coordinates": { "lat": 4.7667, "lng": -73.5333 },
-      "mapEmbedSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31791.9!2d-73.5333!3d4.7667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDYnMDAuMCJOIDczwrAzMicwMC4wIlc!5e0!3m2!1sen!2sco!4v1700000000000"
+      "coordinates": { "lat": 4.7620383, "lng": -73.6128959 },
+      "mapEmbedSrc": "https://maps.google.com/maps?q=4.7620383,-73.6128959&z=15&hl=en&output=embed"
     }
   }
 ]

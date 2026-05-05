@@ -33,34 +33,36 @@ const L = labels[locale];
   aria-labelledby="biography-heading"
 >
   <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-16">
-    <div class="relative lg:sticky lg:top-32">
+    <div class="relative lg:sticky lg:top-32" data-reveal data-reveal-direction="left">
       <figure class="relative w-full overflow-hidden rounded-sm border border-gold-500/35 shadow-warm">
-        <span class="pointer-events-none absolute left-3 top-3 z-10 h-5 w-5 border-l border-t border-gold-600/80" aria-hidden="true"></span>
-        <span class="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-gold-600/80" aria-hidden="true"></span>
-        <span class="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-l border-b border-gold-600/80" aria-hidden="true"></span>
-        <span class="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-r border-b border-gold-600/80" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute left-3 top-3 z-10 h-5 w-5 border-l border-t border-gold-700/80" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-gold-700/80" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-l border-b border-gold-700/80" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-r border-b border-gold-700/80" aria-hidden="true"></span>
         <img
           src="/images/tomas-rosalba.png"
           alt={L.portraitAlt}
           loading="lazy"
           decoding="async"
+          width="600"
+          height="800"
           class="aspect-[3/4] w-full object-cover"
         />
       </figure>
-      <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-700">
+      <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-900">
         Finca Las Ruices · Gama
       </p>
-      <p class="mt-2 text-center text-[0.65rem] italic text-coffee-500">
+      <p class="mt-2 text-center text-[0.65rem] italic text-coffee-700">
         {L.referential}
       </p>
     </div>
 
-    <div>
+    <div data-reveal data-reveal-direction="right">
       <p class="eyebrow">{L.eyebrow}</p>
 
       <h2
         id="biography-heading"
-        class="font-display mt-4 text-4xl leading-tight text-forest-700 sm:text-5xl md:text-6xl"
+        class="font-display mt-4 text-4xl text-forest-700 sm:text-5xl md:text-6xl"
       >
         {entry.data.heading}
       </h2>
@@ -73,11 +75,11 @@ const L = labels[locale];
 
       <BotanicalDivider
         variant="branch"
-        class="mt-8 h-6 w-48 text-gold-600/80"
+        class="mt-8 h-6 w-48 text-gold-700/80"
       />
 
       <div
-        class="prose-bio mt-8 max-w-prose space-y-5 font-body text-base leading-[1.8] text-coffee-900 sm:text-lg"
+        class="prose-bio mt-8 max-w-prose space-y-5 font-body text-base leading-relaxed text-ink sm:text-lg"
       >
         <Content />
       </div>
@@ -89,8 +91,8 @@ const L = labels[locale];
           <p class="script-italic text-2xl leading-snug text-forest-700 sm:text-3xl">
             &ldquo;{entry.data.pullQuote}&rdquo;
           </p>
-          <footer class="caps-rule mt-3 text-[0.65rem] text-coffee-700">
-            — Tomás &amp; Rosalba
+          <footer class="caps-rule mt-3 text-[0.65rem] text-coffee-900">
+            — Tomás <span aria-hidden="true">&amp;</span><span class="sr-only">and</span> Rosalba
           </footer>
         </blockquote>
       )}
@@ -111,7 +113,7 @@ const L = labels[locale];
   }
 
   .prose-bio :global(p) {
-    text-align: justify;
-    hyphens: auto;
+    text-align: left;
+    hyphens: manual;
   }
 </style>

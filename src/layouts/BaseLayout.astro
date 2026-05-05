@@ -84,5 +84,62 @@ const alternates = LOCALES.map((target) => ({
       <Footer locale={locale} />
     </div>
     <CookieBanner locale={locale} />
+
+    <script>
+      import Lenis from 'lenis';
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let lenis: Lenis | null = null;
+      if (!reduceMotion) {
+        lenis = new Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+        const raf = (time: number) => {
+          lenis?.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      }
+
+      const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (reveals.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      }
+
+      const parallaxEls = document.querySelectorAll<HTMLElement>('[data-parallax]');
+      if (parallaxEls.length && !reduceMotion) {
+        const updateParallax = () => {
+          const viewportH = window.innerHeight;
+          parallaxEls.forEach((el) => {
+            const speed = parseFloat(el.dataset.parallaxSpeed ?? '0.1');
+            const rect = el.getBoundingClientRect();
+            const center = rect.top + rect.height / 2;
+            const offset = (viewportH / 2 - center) * speed;
+            el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+          });
+        };
+        if (lenis) {
+          lenis.on('scroll', updateParallax);
+        } else {
+          window.addEventListener('scroll', updateParallax, { passive: true });
+        }
+        window.addEventListener('resize', updateParallax);
+        updateParallax();
+      }
+    </script>
   </body>
 </html>

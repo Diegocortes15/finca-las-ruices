@@ -58,10 +58,10 @@ const socialLinks = [
   class="relative scroll-mt-32 px-6 py-24 sm:py-32"
   aria-labelledby="contact-heading"
 >
-  <div class="mx-auto max-w-3xl text-center">
+  <div class="mx-auto max-w-3xl text-center" data-reveal>
     <BotanicalDivider
       variant="laurel"
-      class="mx-auto h-16 w-40 text-gold-600/80"
+      class="mx-auto h-16 w-40 text-gold-700/80"
     />
 
     <p class="eyebrow mt-2">{L.eyebrow}</p>
@@ -92,7 +92,7 @@ const socialLinks = [
     </p>
 
     <div class="mt-4">
-      <p class="caps-rule text-[0.6rem] text-gold-700">{L.emailLabel}</p>
+      <p class="caps-rule text-[0.6rem] text-gold-800">{L.emailLabel}</p>
       <a
         href={`mailto:${email}`}
         class="font-display mt-2 inline-flex items-center gap-2 text-2xl text-forest-700 hover:text-gold-700 sm:text-3xl"
@@ -105,7 +105,7 @@ const socialLinks = [
     <hr class="hairline-rule mx-auto mt-16 w-full max-w-sm" />
 
     <div class="mt-10">
-      <p class="caps-rule text-[0.6rem] text-gold-700">{L.socialsLabel}</p>
+      <p class="caps-rule text-[0.6rem] text-gold-800">{L.socialsLabel}</p>
       <ul class="mt-5 flex flex-wrap items-center justify-center gap-5" role="list">
         {socialLinks.map(({ kind, label, href }) => (
           <li>
@@ -122,10 +122,10 @@ const socialLinks = [
               </a>
             ) : (
               <span
-                class="inline-flex items-center gap-2 caps-rule text-[0.65rem] text-coffee-500/80"
+                class="inline-flex items-center gap-2 caps-rule text-[0.65rem] text-coffee-700"
                 aria-label={`${label} ${L.soon}`}
               >
-                <SocialIcon kind={kind} class="h-4 w-4 text-gold-500/60" />
+                <SocialIcon kind={kind} class="h-4 w-4 text-gold-700/70" />
                 {label}
                 <em class="script-italic text-[0.7rem] normal-case tracking-normal">({L.soon})</em>
               </span>
@@ -135,7 +135,7 @@ const socialLinks = [
       </ul>
     </div>
 
-    <p class="mt-12 max-w-prose mx-auto text-xs italic text-coffee-500">
+    <p class="mt-12 max-w-prose mx-auto text-xs italic text-coffee-700">
       {L.formIntent}
     </p>
   </div>

@@ -40,8 +40,10 @@ const L = labels[locale];
 >
   <BotanicalDivider
     variant="laurel"
-    class="absolute left-1/2 top-12 hidden h-24 w-56 -translate-x-1/2 text-gold-500/40 sm:block"
+    class="absolute left-1/2 top-12 hidden h-24 w-56 -translate-x-1/2 text-gold-500/45 sm:block"
+    aria-label=""
   />
+  <span data-parallax data-parallax-speed="0.18" class="absolute left-1/2 top-12 hidden h-24 w-56 -translate-x-1/2 sm:block" aria-hidden="true"></span>
 
   <div class="relative mx-auto max-w-3xl text-center">
     <p class="eyebrow drift-in" style="animation-delay: 80ms">
@@ -53,12 +55,12 @@ const L = labels[locale];
       class="script-italic mt-12 text-5xl leading-[0.95] text-forest-700 drift-in sm:mt-16 sm:text-7xl md:text-[7.5rem]"
       style="animation-delay: 200ms"
     >
-      Tomás <span class="text-gold-600">&amp;</span> Rosalba
+      Tomás <span class="text-gold-700" aria-hidden="true">&amp;</span><span class="sr-only"> and </span> Rosalba
     </h1>
 
     <BotanicalDivider
       variant="branch"
-      class="mx-auto mt-10 h-8 w-72 text-gold-600 drift-in"
+      class="mx-auto mt-10 h-8 w-72 text-gold-700 drift-in"
     />
 
     <p
