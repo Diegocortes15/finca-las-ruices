@@ -83,16 +83,16 @@ const socialLinks = [
         message={whatsappMessage}
         label={L.cta}
         variant="primary"
-        class="text-base px-10 py-5 tracking-[0.3em]"
+        class="!text-base px-10 py-5"
       />
     </div>
 
-    <p class="caps-rule mt-12 text-[0.62rem] text-coffee-700">
+    <p class="caps-rule mt-12 text-[0.72rem] text-coffee-700">
       {L.or}
     </p>
 
     <div class="mt-4">
-      <p class="caps-rule text-[0.6rem] text-gold-800">{L.emailLabel}</p>
+      <p class="caps-rule text-[0.72rem] text-gold-800">{L.emailLabel}</p>
       <a
         href={`mailto:${email}`}
         class="font-display mt-2 inline-flex items-center gap-2 text-2xl text-forest-700 hover:text-gold-700 sm:text-3xl"
@@ -105,7 +105,7 @@ const socialLinks = [
     <hr class="hairline-rule mx-auto mt-16 w-full max-w-sm" />
 
     <div class="mt-10">
-      <p class="caps-rule text-[0.6rem] text-gold-800">{L.socialsLabel}</p>
+      <p class="caps-rule text-[0.72rem] text-gold-800">{L.socialsLabel}</p>
       <ul class="mt-5 flex flex-wrap items-center justify-center gap-5" role="list">
         {socialLinks.map(({ kind, label, href }) => (
           <li>
@@ -114,7 +114,7 @@ const socialLinks = [
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group inline-flex items-center gap-2 caps-rule text-[0.65rem] text-forest-700 editorial-link editorial-link-underline pb-1"
+                class="group inline-flex items-center gap-2 caps-rule text-[0.75rem] text-forest-700 editorial-link editorial-link-underline pb-1"
                 aria-label={label}
               >
                 <SocialIcon kind={kind} class="h-4 w-4 text-gold-600" />
@@ -122,7 +122,7 @@ const socialLinks = [
               </a>
             ) : (
               <span
-                class="inline-flex items-center gap-2 caps-rule text-[0.65rem] text-coffee-700"
+                class="inline-flex items-center gap-2 caps-rule text-[0.75rem] text-coffee-700"
                 aria-label={`${label} ${L.soon}`}
               >
                 <SocialIcon kind={kind} class="h-4 w-4 text-gold-700/70" />

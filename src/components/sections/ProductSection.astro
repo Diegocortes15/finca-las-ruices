@@ -77,10 +77,10 @@ const L = labels[locale];
             class="mx-auto h-auto w-full max-w-md object-contain drop-shadow-xl transition-transform duration-700 hover:scale-[1.02]"
           />
         </figure>
-        <p class="caps-rule mt-4 text-center text-[0.6rem] text-coffee-900">
+        <p class="caps-rule mt-4 text-center text-[0.72rem] text-coffee-900">
           {entry.data.name}
         </p>
-        <p class="mt-2 text-center text-[0.7rem] italic text-coffee-700">
+        <p class="mt-2 text-center text-[0.78rem] italic text-coffee-700">
           {L.referential}
         </p>
       </div>
@@ -88,37 +88,36 @@ const L = labels[locale];
       <div data-reveal data-reveal-direction="right">
         <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-gold-500/35 bg-gold-500/30 sm:grid-cols-4">
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.weight}</dt>
-            <dd class="font-display mt-1 text-2xl text-forest-700">
-              {entry.data.weightGrams}
-              <span class="text-sm text-coffee-700">g</span>
+            <dt class="caps-rule text-[0.72rem] text-coffee-900">{L.weight}</dt>
+            <dd class="font-display mt-2 text-2xl text-forest-700 leading-none">
+              {entry.data.weightGrams}<span class="ml-1 text-base font-medium text-coffee-700">g</span>
             </dd>
-            <dd class="caps-rule text-[0.55rem] text-coffee-700">
+            <dd class="caps-rule mt-1 text-[0.7rem] text-coffee-700">
               {entry.data.weightOunces} oz
             </dd>
           </div>
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.grind}</dt>
-            <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
+            <dt class="caps-rule text-[0.72rem] text-coffee-900">{L.grind}</dt>
+            <dd class="font-display mt-2 text-lg text-forest-700 leading-tight">
               {entry.data.grind}
             </dd>
           </div>
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.roast}</dt>
-            <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
+            <dt class="caps-rule text-[0.72rem] text-coffee-900">{L.roast}</dt>
+            <dd class="font-display mt-2 text-lg text-forest-700 leading-tight">
               {entry.data.roast}
             </dd>
           </div>
           <div class="bg-cream-50/95 p-5 text-center">
-            <dt class="caps-rule text-[0.6rem] text-coffee-900">{L.origin}</dt>
-            <dd class="font-display mt-1 text-base text-forest-700 leading-tight">
+            <dt class="caps-rule text-[0.72rem] text-coffee-900">{L.origin}</dt>
+            <dd class="font-display mt-2 text-lg text-forest-700 leading-tight">
               {entry.data.origin}
             </dd>
           </div>
         </dl>
 
         <div class="mt-12">
-          <p class="caps-rule text-[0.62rem] text-gold-700">{L.profile}</p>
+          <p class="caps-rule text-[0.72rem] text-gold-800">{L.profile}</p>
           <ul class="mt-4 flex flex-wrap items-center gap-3" role="list">
             {entry.data.profileNotes.map((note) => (
               <li class="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-paper px-4 py-1.5 script-italic text-base text-forest-700 transition-transform duration-300 hover:-translate-y-0.5 hover:border-gold-600">

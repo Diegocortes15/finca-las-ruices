@@ -5,7 +5,7 @@ weightGrams: 340
 weightOunces: 12
 grind: "Whole bean"
 roast: "Medium roast"
-origin: "Single origin · Gama, Cundinamarca"
+origin: "Gama, Cundinamarca"
 profileNotes:
   - "Chocolate"
   - "Panela"

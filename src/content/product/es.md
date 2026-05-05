@@ -5,7 +5,7 @@ weightGrams: 340
 weightOunces: 12
 grind: "Grano entero"
 roast: "Tostado medio"
-origin: "Origen único · Gama, Cundinamarca"
+origin: "Gama, Cundinamarca"
 profileNotes:
   - "Chocolate"
   - "Panela"

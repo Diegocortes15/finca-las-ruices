@@ -23,8 +23,8 @@ const { Content } = await render(entry);
 const labels = {
   es: {
     eyebrow: 'II · La Finca',
-    statsAltitude: 'Altitud',
-    statsAltitudeUnit: 'm s. n. m.',
+    statsAltitude: 'Altitud · m s. n. m.',
+    statsAltitudeUnit: 'm',
     statsFounded: 'Fundada',
     statsLocation: 'Ubicación',
     mapTitle: `Mapa de ${location.town}, ${location.department}`,
@@ -37,8 +37,8 @@ const labels = {
   },
   en: {
     eyebrow: 'II · The Farm',
-    statsAltitude: 'Altitude',
-    statsAltitudeUnit: 'm a. s. l.',
+    statsAltitude: 'Altitude · m a. s. l.',
+    statsAltitudeUnit: 'm',
     statsFounded: 'Founded',
     statsLocation: 'Location',
     mapTitle: `Map of ${location.town}, ${location.department}`,
@@ -105,17 +105,16 @@ const externalMapHref = `https://www.google.com/maps/search/?api=1&query=${locat
       {entry.data.altitudeMasl !== undefined && (
         <div class="group bg-cream-50/90 p-6 text-center transition-colors duration-300 hover:bg-cream-50">
           <Mountain class="mx-auto h-5 w-5 stroke-[1.4] text-gold-700 transition-transform duration-500 group-hover:-translate-y-0.5" aria-hidden="true" />
-          <dt class="caps-rule mt-3 text-[0.62rem] text-coffee-900">{L.statsAltitude}</dt>
+          <dt class="caps-rule mt-3 text-[0.72rem] text-coffee-900">{L.statsAltitude}</dt>
           <dd class="font-display mt-1 text-3xl text-forest-700">
-            {entry.data.altitudeMasl}
-            <span class="ml-1 text-sm text-coffee-700">{L.statsAltitudeUnit}</span>
+            {entry.data.altitudeMasl}<span class="ml-1.5 text-base font-medium text-coffee-700">{L.statsAltitudeUnit}</span>
           </dd>
         </div>
       )}
       {entry.data.foundedYear !== undefined && (
         <div class="group bg-cream-50/90 p-6 text-center transition-colors duration-300 hover:bg-cream-50">
           <Calendar class="mx-auto h-5 w-5 stroke-[1.4] text-gold-700 transition-transform duration-500 group-hover:-translate-y-0.5" aria-hidden="true" />
-          <dt class="caps-rule mt-3 text-[0.62rem] text-coffee-900">{L.statsFounded}</dt>
+          <dt class="caps-rule mt-3 text-[0.72rem] text-coffee-900">{L.statsFounded}</dt>
           <dd class="font-display mt-1 text-3xl text-forest-700">
             {entry.data.foundedYear}
           </dd>
@@ -123,10 +122,10 @@ const externalMapHref = `https://www.google.com/maps/search/?api=1&query=${locat
       )}
       <div class="group bg-cream-50/90 p-6 text-center transition-colors duration-300 hover:bg-cream-50">
         <MapPin class="mx-auto h-5 w-5 stroke-[1.4] text-gold-700 transition-transform duration-500 group-hover:-translate-y-0.5" aria-hidden="true" />
-        <dt class="caps-rule mt-3 text-[0.62rem] text-coffee-900">{L.statsLocation}</dt>
+        <dt class="caps-rule mt-3 text-[0.72rem] text-coffee-900">{L.statsLocation}</dt>
         <dd class="font-display mt-1 text-2xl text-forest-700 leading-tight">
           {location.town}
-          <span class="block text-sm text-coffee-700">{location.department}</span>
+          <span class="block text-base text-coffee-700 mt-0.5">{location.department}</span>
         </dd>
       </div>
     </dl>

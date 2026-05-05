@@ -121,16 +121,16 @@
   font-family: var(--font-label);
   font-style: normal;
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--color-gold-700);
 }
 
 @utility caps-rule {
   font-family: var(--font-label);
-  font-weight: 500;
-  letter-spacing: 0.24em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
